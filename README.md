@@ -8,8 +8,8 @@ AI skills that people built themselves, most of them their first one. Each folde
 
 ## Use one
 
-1. Open a skill's folder and press its card.
-2. Press "Get it for your Claude" and follow the three steps.
+1. Open a skill's folder and press "get it for your Claude".
+2. Follow the three steps there.
 
 Look inside before you use it. A skill tells your Claude what to do, and nobody has checked these one by one.
 
