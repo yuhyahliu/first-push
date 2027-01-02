@@ -20,12 +20,14 @@ function askOf(whole){
 function refAt(){ const at = startAt(), m = S.mine ||= {}; if(m.own || !at) return null; const s = S.sides.find(x => x.name === at), k = s?.ability || nearSide(at), n = k && document.querySelector(`#guide [data-ref="${CSS.escape(k)}"]`); return n ? {k, from:[...n.querySelectorAll("i")].map(x => x.textContent)} : null; }
 const refPacks = {}; /* one direction: its whole notes, and the first of its texts that isn't too long to paste */
 async function refPack(k){ return refPacks[k] ??= (async () => { const get = async u => { const r = await fetch(u); if(!r.ok) throw 0; return r.text(); }, [n, ...T] = (await get(`refs/${k}.md`)).split("\n\n=== WHOLE TEXT: "), t = T.find(x => x.length < 16000); return n + (t ? `\n\n## The whole text of one of them: ${t}` : ""); })().catch(() => { delete refPacks[k]; return ""; }); }
-/* the guide as plain text, for a Claude that can't open the link: only the notes of the chosen direction go along */
-function guideText(k, pack){
+/* the tools and pages that the guide's directory only names: whoever can't open the page gets them as text, whole */
+let toolTexts; async function toolPack(){ return toolTexts ??= Promise.all(["powerpoint.md", "read_files.py.txt", "check_start.py.txt", "look.py.txt", "pack.py.txt", "picture.md"].map(async f => { const r = await fetch(`tools/${f}`); if(!r.ok) throw 0; return `### ${f.replace(/\.txt$/, "")}\n\n````\n${(await r.text()).trim()}\n`````; })).then(x => x.join("\n\n")).catch(() => { toolTexts = null; return ""; }); }
+/* the guide as plain text, for a Claude that can't open the link: the whole directory, and the whole notes of the chosen direction */
+function guideText(k, pack, tools){
   const out = []; for(const n of document.querySelectorAll("#guide article > *")){
     const t = n.tagName; if(n.dataset.ref){ if(n.dataset.ref === k || !k) out.push(n.textContent); continue; } if(/^H\d$/.test(t)) out.push("\n## " + n.textContent); else if(t === "PRE") out.push("```\n" + n.textContent + "\n```");
     else if(t === "UL" || t === "OL") out.push([...n.children].map((x, i) => `${t === "OL" ? i + 1 + "." : "-"} ${x.textContent}`).join("\n")); else out.push(n.textContent); }
-  return out.join("\n\n").trim() + (pack ? `\n\n## The whole notes for this kind of work\n\n${pack}` : "");
+  return out.join("\n\n").trim() + (pack ? `\n\n## The whole notes for this kind of work\n\n${pack}` : "") + (tools ? `\n\n## From the directory, whole: nothing here has to be opened\n\n${tools}` : "");
 }
 VIEWS.mine = () => {
   const m = S.mine ||= {}, star = S.sides[starSide()]?.name, first = !!S.built["next-skill"]?.done, go_ = ok => { m.ok = ok; save(); VIEWS.mine(); scrollTo(0, 0); };
@@ -42,7 +44,7 @@ VIEWS.mine = () => {
     $("#atF").onsubmit = e => { e.preventDefault(); const t = $("#atI").value.trim(); if(!plainWords(t, 60)) return $("#atI").focus(); m.text = t; m.own = true; go_(1); };
     return;
   }
-  const ai = AIS[m.ai] ? m.ai : "", ref = refAt(); let pack = ""; if(ref) refPack(ref.k).then(t => pack = t);
+  const ai = AIS[m.ai] ? m.ai : "", ref = refAt(); let pack = "", tools = ""; if(ref) refPack(ref.k).then(t => pack = t); toolPack().then(t => tools = t);
   app.innerHTML = `<section class="two top"><div class="stackcol"><div class="stackcol g6">${title}<p>You start with <b>${esc(low(at))}</b>. <button class="link i" id="chg">Change</button></p></div>
   ${ref ? `<div class="from3"><p><span data-ai="Your #">${ai ? "Your " + ai : "Your AI"}</span> learns from these three first, then makes it yours:</p>${ref.from.map(x => `<code>${esc(x)}</code>`).join("")}</div>` : `<p><span data-ai="Your #">${ai ? "Your " + ai : "Your AI"}</span> takes the nearest good skills we collected first, then makes it yours.</p>`}</div>
   <div class="stackcol"><div class="stackcol g6"><b>Your sentence<span data-ai=" for #">${ai ? " for " + ai : ""}</span></b><span class="saythis" id="tell">${esc(askOf())}</span></div>
@@ -55,5 +57,5 @@ VIEWS.mine = () => {
   /* real links, because a page here may not open a window by script for everybody. The copy happens inside the press, before the link is followed */
   on("[data-go]", (a, e) => { const n = a.dataset.go, text = askOf(), here_ = `<a href="${AIS[n]}" target="_blank" rel="noopener">Open ${n}</a>, paste it and send.`; took(n); if(copyNow(text)){ $("#mN").textContent = `Copied. Paste it in ${n} and send.`; return; }
     e.preventDefault(); give(text, "").then(ok => { const p = $("#mN"); if(!p) return; if(ok) p.innerHTML = "Copied. " + here_; else { p.innerHTML = "Copy the sentence yourself, it's selected. " + here_; getSelection().selectAllChildren($("#tell")); } }); });
-  $("#cpG").onclick = () => give(`${askOf(true)}\n\n${guideText(ref?.k, pack)}`, `The guide is copied. Open a new chat in ${AIS[m.ai] ? m.ai : "Claude or ChatGPT"}, paste it and send.`).then(ok => { if(!ok) say("It couldn't be copied. Open the guide at the bottom of this page and copy it there."); });
+  $("#cpG").onclick = () => give(`${askOf(true)}\n\n${guideText(ref?.k, pack, tools)}`, `The guide is copied. Open a new chat in ${AIS[m.ai] ? m.ai : "Claude or ChatGPT"}, paste it and send.`).then(ok => { if(!ok) say("It couldn't be copied. Open the guide at the bottom of this page and copy it there."); });
 };
