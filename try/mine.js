@@ -1,5 +1,5 @@
 /* ---------- round 9: on to one's own Claude. One sentence with the job, the place to start and this page's link. Their Claude reads the guide at the top of index.html and does the rest there ---------- */
-const CLAUDE_NEW = "https://claude.ai/new"; /* only a link that opens an empty chat is documented for the web, so the sentence is copied and they paste it */
+const AIS = {Claude:"https://claude.ai/new", ChatGPT:"https://chatgpt.com/"}; /* only a link that opens an empty chat is documented for the web, so the sentence is copied and they paste it */
 /* who already stood in the second or third skill when the path changed goes on with it */
 const begun = id => !!(S.built[id]?.stage || S.built[id]?.done);
 const unfinished = () => ORDER.slice(1).find(id => begun(id) && !S.built[id].done);
@@ -32,7 +32,7 @@ VIEWS.mine = () => {
   const at = startAt(), title = `<h2>Now build your own</h2>`;
   if(!m.ok || !at){ /* first the question: is this the right place to start? */
     const sug = m.own ? star : at, rest = S.sides.map((s, i) => [s, i]).filter(([s]) => s.name !== sug);
-    app.innerHTML = `<section class="two top mineq"><div class="stackcol"><div class="stackcol g6">${title}<p>Your own Claude builds it with you, on top of good skills that others have shared.</p></div>
+    app.innerHTML = `<section class="two top mineq"><div class="stackcol"><div class="stackcol g6">${title}<p>Your own Claude or ChatGPT builds it with you, on top of good skills that others have shared.</p></div>
     <div class="stackcol g6"><p class="q">Shall we start with ${esc(low(sug))}?</p>${first && sug === star ? `<p class="small mut">This is where your report says to start.</p>` : ""}</div><button class="btn" id="yes">Yes, start with this</button></div>
     <div class="stackcol"><div class="stackcol g6"><p><b>Or start with another one</b></p><div class="ways">${rest.map(([s, i]) => `<button data-at="${i}"><b>${esc(s.name)}</b></button>`).join("")}<button id="oth" aria-expanded="${!!m.own}"><b>Something else</b></button></div></div>
     <form class="stackcol g6" id="atF"${m.own ? "" : " hidden"}><input class="field" id="atI" maxlength="60" placeholder="e.g. meeting notes" aria-label="What do you want to start with?" value="${esc(m.text || "")}"><button class="btn line">Start with this</button></form></div></section>`;
@@ -42,17 +42,18 @@ VIEWS.mine = () => {
     $("#atF").onsubmit = e => { e.preventDefault(); const t = $("#atI").value.trim(); if(!plainWords(t, 60)) return $("#atI").focus(); m.text = t; m.own = true; go_(1); };
     return;
   }
-  const ref = refAt(); let pack = ""; if(ref) refPack(ref.k).then(t => pack = t);
+  const ai = AIS[m.ai] ? m.ai : "", ref = refAt(); let pack = ""; if(ref) refPack(ref.k).then(t => pack = t);
   app.innerHTML = `<section class="two top"><div class="stackcol"><div class="stackcol g6">${title}<p>You start with <b>${esc(low(at))}</b>. <button class="link i" id="chg">Change</button></p></div>
-  ${ref ? `<div class="from3"><p>Your Claude learns from these three first, then makes it yours:</p>${ref.from.map(x => `<code>${esc(x)}</code>`).join("")}</div>` : `<p>Your Claude takes the nearest good skills we collected first, then makes it yours.</p>`}</div>
-  <div class="stackcol"><div class="stackcol g6"><b>Your sentence for Claude</b><span class="saythis" id="tell">${esc(askOf())}</span></div>
-  <div class="stick stackcol g6"><p class="small" id="mN" role="status">In Claude, paste it and send. Then talk, or pick answers: four quick questions.</p><a class="btn" id="goC" href="${CLAUDE_NEW}" target="_blank" rel="noopener">Copy it and open Claude</a></div>
-  <details class="fold"><summary>Claude can't open the page?</summary><div class="stackcol"><p>Then give it the whole guide as text${ref ? ", with what it learns from" : ""}. It's long, and it does the same.</p><button class="btn line" id="cpG">Copy the guide</button></div></details></div></section>`;
+  ${ref ? `<div class="from3"><p><span data-ai="Your #">${ai ? "Your " + ai : "Your AI"}</span> learns from these three first, then makes it yours:</p>${ref.from.map(x => `<code>${esc(x)}</code>`).join("")}</div>` : `<p><span data-ai="Your #">${ai ? "Your " + ai : "Your AI"}</span> takes the nearest good skills we collected first, then makes it yours.</p>`}</div>
+  <div class="stackcol"><div class="stackcol g6"><b>Your sentence<span data-ai=" for #">${ai ? " for " + ai : ""}</span></b><span class="saythis" id="tell">${esc(askOf())}</span></div>
+  <div class="stick stackcol g6"><p class="small" id="mN" role="status">Pick one: it copies your sentence and opens a new chat. Paste it there and send. Then talk, or pick answers: four quick questions.</p><div class="pair" role="group" aria-label="Where do you want to build it?">${Object.entries(AIS).map(([n, u]) => `<a class="btn" data-go="${n}" href="${u}" target="_blank" rel="noopener">Copy it and open ${n}</a>`).join("")}</div></div>
+  <details class="fold"><summary><span data-ai="#">${ai || "It"}</span> can't open the page?</summary><div class="stackcol"><p>Then give it the whole guide as text${ref ? ", with what it learns from" : ""}. It's long, and it does the same.</p><button class="btn line" id="cpG">Copy the guide</button></div></details></div></section>`;
   $("#chg").onclick = () => go_(0);
   const give = async (text, done) => { const ok = copyNow(text) || await (async () => navigator.clipboard.writeText(text))().then(() => true, () => false); if(!$("#mN")) return false; if(ok) $("#mN").textContent = done; return ok; };
-  const here_ = `<a href="${CLAUDE_NEW}" target="_blank" rel="noopener">Open Claude</a>, paste it and send.`;
-  /* a real link, because a page here may not open a window by script for everybody. The copy happens inside the press, before the link is followed */
-  $("#goC").onclick = e => { const text = askOf(); m.went = Date.now(); save(); if(copyNow(text)){ $("#mN").textContent = "Copied. Paste it in Claude and send."; return; }
-    e.preventDefault(); give(text, "").then(ok => { const n = $("#mN"); if(!n) return; if(ok) n.innerHTML = "Copied. " + here_; else { n.innerHTML = "Copy the sentence yourself, it's selected. " + here_; getSelection().selectAllChildren($("#tell")); } }); };
-  $("#cpG").onclick = () => give(`${askOf(true)}\n\n${guideText(ref?.k, pack)}`, "The guide is copied. Open a new chat in Claude, paste it and send.").then(ok => { if(!ok) say("It couldn't be copied. Open the guide at the bottom of this page and copy it there."); });
+  /* the words on this screen name the one they took */
+  const took = n => { m.ai = n; m.went = Date.now(); save(); app.querySelectorAll("[data-ai]").forEach(x => x.textContent = x.dataset.ai.replace("#", n)); };
+  /* real links, because a page here may not open a window by script for everybody. The copy happens inside the press, before the link is followed */
+  on("[data-go]", (a, e) => { const n = a.dataset.go, text = askOf(), here_ = `<a href="${AIS[n]}" target="_blank" rel="noopener">Open ${n}</a>, paste it and send.`; took(n); if(copyNow(text)){ $("#mN").textContent = `Copied. Paste it in ${n} and send.`; return; }
+    e.preventDefault(); give(text, "").then(ok => { const p = $("#mN"); if(!p) return; if(ok) p.innerHTML = "Copied. " + here_; else { p.innerHTML = "Copy the sentence yourself, it's selected. " + here_; getSelection().selectAllChildren($("#tell")); } }); });
+  $("#cpG").onclick = () => give(`${askOf(true)}\n\n${guideText(ref?.k, pack)}`, `The guide is copied. Open a new chat in ${AIS[m.ai] ? m.ai : "Claude or ChatGPT"}, paste it and send.`).then(ok => { if(!ok) say("It couldn't be copied. Open the guide at the bottom of this page and copy it there."); });
 };
