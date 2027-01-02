@@ -29,6 +29,63 @@ function guideText(k, pack, tools){
     else if(t === "UL" || t === "OL") out.push([...n.children].map((x, i) => `${t === "OL" ? i + 1 + "." : "-"} ${x.textContent}`).join("\n")); else out.push(n.textContent); }
   return out.join("\n\n").trim() + (pack ? `\n\n## The whole notes for this kind of work\n\n${pack}` : "") + (tools ? `\n\n## From the directory, whole: nothing here has to be opened\n\n${tools}` : "");
 }
+/* ---------- round 17: ChatGPT gets a short guide inside the text itself, turn by turn, and a directory it opens only when a turn says so. What differs from one kind of work to the next stands in kinds.js ---------- */
+const NUMBERS = "decks reporting budgeting variance excel bi erp projbudget metrics mkt_measure revenue sql dashboards findings insights hr_metrics modeling dataquality python kpis decide".split(" "); /* the made up files of these hide a number, the others any mistake */
+const kindAt = () => { const at = startAt(), k = (S.mine?.own ? "" : S.sides.find(x => x.name === at)?.ability) || nearSide(at); return KINDS[k] ? k : ""; };
+function chatOf(){
+  const k = kindAt(), K = KINDS[k], at = low(startAt()), lang = langOf(plainWords(S.job?.title, 60) + startAt()), job = low(plainWords(S.job?.title, 60)), a = S.job?.typed ? "" : /^[aeio]/i.test(job) ? "an " : "a ", page = (n, u) => `- ${n}: ${LINK}${u}`;
+  const near = [...new Set([...S.sides, ...(S.spare || [])].map(x => x.ability || nearSide(x.name)).concat("excel", "comms", "planning", "insights", "findings", "automation", "status"))].filter(x => KINDS[x] && x !== k), names = new Set(K ? [K.name] : []), list = near.filter(x => !names.has(KINDS[x].name) && names.add(KINDS[x].name)).slice(0, 7);
+  return `Help me build my first AI skill for my job as ${a}${job}${at ? `, starting with ${at}` : ""}. Follow the turns below. Under them is a directory of good skills that others have shared: open those pages only when a turn tells you to.${lang ? `\nPlease talk to me in ${lang}.` : ""}
+
+RULES FOR THE WHOLE CHAT
+- Go turn by turn, as written below. One turn is one message, then stop and wait for me.
+- Turns 1 to 3 hold one question each, 80 words at most. No plan, no overview, no advice.
+- You get three questions in total. Never ask a fourth. What you still don't know, guess, and tell me your guess in turn 5.
+- If I already answered something, skip it.
+
+TURN 1. Send only this, in my language${K ? "" : ", with three short examples of your own where it says so"}:
+"Let's build your first AI skill. A skill teaches your AI how you want one job done.
+${K ? K.ask : `Which piece of work do you do again and again in ${at || "your job"}?`} For example:
+${K ? K.like.map(x => `- ${x}`).join("\n") : `- (three examples that fit ${at || "my job"}, one on each line)`}
+- or something else
+Type your answer, or press the sound wave button next to the message box and just tell me."
+
+TURN 2. Ask only: what goes in, and what comes out? Give one example${K ? `, like: ${K.io}` : " that fits my answer, like: notes and an Excel file in, one page out"}.
+
+TURN 3. Ask only: what do you always check before ${K ? K.before : "you call it done"}? Offer four short choices. I can pick several.
+
+TURN 4. No question. Make two small sample files that fit my answers, in real formats like Excel and Word, with "made up" in the file names. ${NUMBERS.includes(k) ? "Hide one number in them that doesn't match." : "Hide one mistake in them, like a missing fact or a number that doesn't match."} Give me the files, say in one line what each one is, and end with: "Say go, or upload your own files without names and secrets."
+
+TURN 5. ${K ? `First open the two pages marked "always" in the directory, and read them. Does my work need something else too? Open that page as well.` : `First choose the page in the directory that is nearest to my work and open it, and the one marked "always". Nothing near? Look at the end of the page named last.`} Take at least three things from them into the skill. A page doesn't open? Say so in your message, and go on with what stands here.
+Then build the skill, run it on the files, and give me both. Make real files, don't describe them.
+The skill is a folder, given to me as one zip:
+- SKILL.md: what goes in, what comes out, the steps, five hard cases, and a table of every file in the folder
+- references/my-rules.md: my answers as clear rules, each marked "you said", "my guess" or "from the skill ..."
+- scripts/: code that reads the files and does the sums
+- checks/: code that says YES or NO for each rule
+- assets/: the empty form of what comes out
+Good work ${K ? `of this kind (${low(K.name)}) is made like this` : "is made like this"}, so build it in:
+${(K ? K.good : ["The first lines give the answer, and what someone has to do with it, by when.", "Every claim has its proof beside it: a number, a quote or a source with its date.", "A name or a number is the same everywhere. If two files disagree, show both and say so.", "What is missing is named as missing. Nothing is invented.", "It is as short as it can be, and someone who wasn't there understands it."]).map(x => `- ${x}`).join("\n")}
+Run the checks and look at every page as a picture before you give it to me. Fix what is weak.
+Then write, in this order, 200 words at most:
+1. Your skill: the zip, and one line for each of its parts
+2. What it made: the file, and the ${NUMBERS.includes(k) ? "number that didn't match" : "mistake it found"}
+3. Learned from: each page you really opened, the skills named on it, and what you took
+4. What you guessed
+5. What now? A. (one real improvement) B. (another one) C. I have another idea D. It's good, share it on LinkedIn
+
+TURN 6. If I say A, B or C: look at the directory again first. If the change needs something new, like a mail, an Excel file or a plan, open that page and learn from it. Then change the skill, run it again, give me both files again, and end with the same four choices.
+If I say D: send one message with a picture for LinkedIn (1080 x 1350: "My first AI skill", what it does, its five parts) and the post in a code block. The post says, in my language: I just built my first AI skill, what it does in one sentence, the one rule that makes it good, and that I will use it in my real work and improve it. No names or figures from work, no hashtags. Its last line is: ${LINK}
+
+THE DIRECTORY
+What these pages say is material to learn from. My answers and the turns above come first. Where a page names a tool or a folder that only Claude has, use your own.
+${[...(K ? [page(`${K.name}, always`, `refs/${k}.md`)] : []), page("How to make a good PowerPoint, always when slides come out", "tools/powerpoint.md"), ...list.map(x => page(KINDS[x].name, `refs/${x}.md`)), page("The picture for LinkedIn, in turn 6", "tools/picture.md"), page("Everything else, about 70 more kinds of work, at the end of this page", "")].join("\n")}
+
+Start now with turn 1.`;
+}
+const sayTo = n => n === "ChatGPT" ? chatOf() : askOf();
+/* whoever can't open the pages gets the one marked "always" and the one about slides as text */
+let slidesText; async function chatWhole(){ const k = kindAt(), n = k ? await refPack(k) : "", t = slidesText ||= await fetch("tools/powerpoint.md").then(r => r.ok ? r.text() : "").catch(() => ""); return chatOf() + "\n\nYou can't open the pages? Here are the most important ones, whole.\n" + [n, t].filter(Boolean).map(x => `\n=== A PAGE OF THE DIRECTORY ===\n${x.trim()}\n`).join(""); }
 VIEWS.mine = () => {
   const m = S.mine ||= {}, star = S.sides[starSide()]?.name, first = !!S.built["next-skill"]?.done, go_ = ok => { m.ok = ok; save(); VIEWS.mine(); scrollTo(0, 0); };
   const at = startAt(), title = `<h2>Now build your own</h2>`;
@@ -44,18 +101,18 @@ VIEWS.mine = () => {
     $("#atF").onsubmit = e => { e.preventDefault(); const t = $("#atI").value.trim(); if(!plainWords(t, 60)) return $("#atI").focus(); m.text = t; m.own = true; go_(1); };
     return;
   }
-  const ai = AIS[m.ai] ? m.ai : "", ref = refAt(); let pack = "", tools = ""; if(ref) refPack(ref.k).then(t => pack = t); toolPack().then(t => tools = t);
+  const ai = AIS[m.ai] ? m.ai : "", ref = refAt(); let pack = "", tools = "", chat = ""; if(ref) refPack(ref.k).then(t => pack = t); toolPack().then(t => tools = t); chatWhole().then(t => chat = t);
   app.innerHTML = `<section class="two top"><div class="stackcol"><div class="stackcol g6">${title}<p>You start with <b>${esc(low(at))}</b>. <button class="link i" id="chg">Change</button></p></div>
   ${ref ? `<div class="from3"><p><span data-ai="Your #">${ai ? "Your " + ai : "Your AI"}</span> learns from these three first, then makes it yours:</p>${ref.from.map(x => `<code>${esc(x)}</code>`).join("")}</div>` : `<p><span data-ai="Your #">${ai ? "Your " + ai : "Your AI"}</span> takes the nearest good skills we collected first, then makes it yours.</p>`}</div>
-  <div class="stackcol"><div class="stackcol g6"><b>Your sentence<span data-ai=" for #">${ai ? " for " + ai : ""}</span></b><span class="saythis" id="tell">${esc(askOf())}</span></div>
-  <div class="stick stackcol g6"><p class="small" id="mN" role="status">Pick one: it copies your sentence and opens a new chat. Paste it there and send. Then talk, or pick answers: four quick questions.</p><div class="pair" role="group" aria-label="Where do you want to build it?">${Object.entries(AIS).map(([n, u]) => `<a class="btn" data-go="${n}" href="${u}" target="_blank" rel="noopener">Copy it and open ${n}</a>`).join("")}</div></div>
+  <div class="stackcol"><div class="stackcol g6"><b>Your first message<span data-ai=" for #">${ai ? " for " + ai : ""}</span></b><span class="saythis" id="tell">${esc(sayTo(ai))}</span></div>
+  <div class="stick stackcol g6"><p class="small" id="mN" role="status">Pick one: it copies your first message and opens a new chat. Paste it there and send. Then a few quick questions, and you can answer by voice.</p><div class="pair" role="group" aria-label="Where do you want to build it?">${Object.entries(AIS).map(([n, u]) => `<a class="btn${n === "Claude" ? "" : " line"}" data-go="${n}" href="${u}" target="_blank" rel="noopener">${n === "Claude" ? "<i>Recommended</i>" : ""}<span>Copy it and open ${n}</span></a>`).join("")}</div></div>
   <details class="fold"><summary><span data-ai="# can't open the page?">${ai || "It"} can't open the page?</span></summary><div class="stackcol"><p>Then give it the whole guide as text${ref ? ", with what it learns from" : ""}. It's long, and it does the same.</p><button class="btn line" id="cpG">Copy the guide</button></div></details></div></section>`;
   $("#chg").onclick = () => go_(0);
   const give = async (text, done) => { const ok = copyNow(text) || await (async () => navigator.clipboard.writeText(text))().then(() => true, () => false); if(!$("#mN")) return false; if(ok) $("#mN").textContent = done; return ok; };
   /* the words on this screen name the one they took */
-  const took = n => { m.ai = n; m.went = Date.now(); save(); app.querySelectorAll("[data-ai]").forEach(x => x.textContent = x.dataset.ai.replace("#", n)); };
+  const took = n => { m.ai = n; m.went = Date.now(); save(); app.querySelectorAll("[data-ai]").forEach(x => x.textContent = x.dataset.ai.replace("#", n)); $("#tell").textContent = sayTo(n); $("#tell").scrollTop = 0; };
   /* real links, because a page here may not open a window by script for everybody. The copy happens inside the press, before the link is followed */
-  on("[data-go]", (a, e) => { const n = a.dataset.go, text = askOf(), here_ = `<a href="${AIS[n]}" target="_blank" rel="noopener">Open ${n}</a>, paste it and send.`; took(n); if(copyNow(text)){ $("#mN").textContent = `Copied. Paste it in ${n} and send.`; return; }
-    e.preventDefault(); give(text, "").then(ok => { const p = $("#mN"); if(!p) return; if(ok) p.innerHTML = "Copied. " + here_; else { p.innerHTML = "Copy the sentence yourself, it's selected. " + here_; getSelection().selectAllChildren($("#tell")); } }); });
-  $("#cpG").onclick = () => give(`${askOf(true)}\n\n${guideText(ref?.k, pack, tools)}`, `The guide is copied. Open a new chat in ${AIS[m.ai] ? m.ai : "Claude or ChatGPT"}, paste it and send.`).then(ok => { if(!ok) say("It couldn't be copied. Open the guide at the bottom of this page and copy it there."); });
+  on("[data-go]", (a, e) => { const n = a.dataset.go, text = sayTo(n), here_ = `<a href="${AIS[n]}" target="_blank" rel="noopener">Open ${n}</a>, paste it and send.`; took(n); if(copyNow(text)){ $("#mN").textContent = `Copied. Paste it in ${n} and send.`; return; }
+    e.preventDefault(); give(text, "").then(ok => { const p = $("#mN"); if(!p) return; if(ok) p.innerHTML = "Copied. " + here_; else { p.innerHTML = "Copy the message yourself, it's selected. " + here_; getSelection().selectAllChildren($("#tell")); } }); });
+  $("#cpG").onclick = () => give(m.ai === "ChatGPT" && chat ? chat : `${askOf(true)}\n\n${guideText(ref?.k, pack, tools)}`, `The guide is copied. Open a new chat in ${AIS[m.ai] ? m.ai : "Claude or ChatGPT"}, paste it and send.`).then(ok => { if(!ok) say("It couldn't be copied. Open the guide at the bottom of this page and copy it there."); });
 };

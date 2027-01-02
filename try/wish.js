@@ -120,7 +120,7 @@ async function land(id, a){ /* after the yes: everything goes in together, or no
     }
     const E = a.parts.flatMap(p => p.edit), parts = a.parts.map(p => p.part), one = parts.length === 1 && t.picks[parts[0]] === "own" && t.own[parts[0]].w === a.w, first = nDecided(id);
     b.was = snap(id, b, {wish:a.w, parts, changed:a.changed, ...(one ? {id:parts[0]} : {}), see:E.some(e => /^assets\/|run\.py$/.test(e.file)), sel:newRules(E), moves:E.some(e => /animation/.test(e.after) && !/animation/.test(e.before))});
-    Object.assign(b, {picks:t.picks, own:t.own, kept:t.kept, extra:t.extra}); delete b.ask; delete said[k]; delete noted[k]; delete wishing[id]; glow = parts; save();
+    Object.assign(b, {picks:t.picks, own:t.own, kept:t.kept, extra:t.extra}); delete b.ask; delete said[k]; delete noted[k]; delete wishing[id]; glow = parts; b.look = 1; save();
     if(onIt(id)){ paintRows(); paintHead(); refresh(); if(nDecided(id) > first) popMini(); } else say("Your change is in the skill.");
   } catch(e){ delete wishing[id]; delete b.ask; save(); noted[k] = `The skill couldn't run with that${a.parts.length > 1 ? `, so all ${a.parts.length} parts were put back` : ", so it was taken back"}. Nothing is different from before.${PICKONLY(id) ? "" : " Try saying it another way."}`; wishPaint(id); if(onIt(id)) $("#oN")?.scrollIntoView({block:"center"}); }
 }
