@@ -245,3 +245,4 @@ body[data-v=shape] #guide,body[data-v=build] #guide{display:none}
 @media(min-width:900px){.fork{gap:14px}.fork button{min-height:190px;padding:22px 22px 52px}.fork b{font-size:27px}.fork span{font-size:16px}.fork button::after{left:24px;bottom:26px}}
 #tell{white-space:pre-line;overflow-wrap:anywhere}
 .mineq .q{font-size:25px;line-height:1.15;letter-spacing:-.02em}.mineq .ways button{min-height:54px}.mineq .ways b{font-size:17px}.from3{display:grid;gap:2px}.from3 code{font-size:15px;font-weight:700}
+.two2>li:first-child .btn{margin:0;min-height:48px;font-size:17px}.two2 #svN{margin:8px 0 0}.two2 #svN:empty{display:none}
