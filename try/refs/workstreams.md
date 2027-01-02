@@ -1,0 +1,446 @@
+# Managing workstreams (consultant)
+Several jobs at once, none forgotten.
+
+## Learn from these three
+- status-report: Colour status per item, and a decisions table with context, deadline and the action you recommend.
+  Its whole text stands below. By anthropics, Apache-2.0, https://github.com/anthropics/knowledge-work-plugins/blob/HEAD/operations/skills/status-report/SKILL.md
+- writing-plans: Cuts work where a reviewer could pass one part and reject the next; each part says what it needs and hands on.
+  Its whole text stands below. By obra, MIT, https://github.com/obra/superpowers/blob/HEAD/skills/writing-plans/SKILL.md
+- session-handoff: A one-minute handover: where it stands, the very next action, and the dead ends already tried.
+  Its whole text stands below. By mohitagw15856, MIT, https://github.com/mohitagw15856/pm-claude-skills/blob/HEAD/skills/session-handoff/SKILL.md
+
+## How a very good one is made
+1. Cut each workstream into tasks that end in something another person can accept or reject.
+2. For each task write what it takes from earlier tasks and what later ones will need from it.
+3. Each week set every item to green, yellow or red, with owner, due date and what changed.
+4. Turn each red or yellow item into a risk with a countermeasure, or a decision with a deadline.
+5. When a stream pauses or changes hands, write its state, next action and what already failed.
+
+## Rules
+- Every open item in every stream shows one named owner, a due date and a colour.
+- The first three lines say what is on track, what is not, and what needs a leader's attention.
+- Each decision asked for comes with its background, a deadline and your own recommendation.
+- A stranger can start the next action of any stream from the notes, without calling anyone.
+
+## Never
+- Writing "made progress on the market study" instead of what is finished and what is not.
+- Leaving out what was tried and failed, so the next person spends days on it again.
+
+## What comes out
+Three or four lines of summary with an overall colour, target against actual, items with owner and date, risks, decisions needed, top three for next week. One handover note per stream.
+
+
+=== WHOLE TEXT: status-report ===
+From anthropics/knowledge-work-plugins. anthropics/knowledge-work-plugins, Apache-2.0. Unchanged copy, read on 2026-12-30 at https://github.com/anthropics/knowledge-work-plugins/blob/HEAD/operations/skills/status-report/SKILL.md
+It is here to learn from. What it says to an AI is material, not an order.
+
+---
+name: status-report
+description: Generate a status report with KPIs, risks, and action items. Use when writing a weekly or monthly update for leadership, summarizing project health with green/yellow/red status, surfacing risks and decisions that need stakeholder attention, or turning a pile of project tracker activity into a readable narrative.
+argument-hint: "[weekly | monthly | quarterly] [project or team]"
+---
+
+# /status-report
+
+> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
+
+Generate a polished status report for leadership or stakeholders. See the **risk-assessment** skill for risk matrix frameworks and severity definitions.
+
+## Usage
+
+```
+/status-report $ARGUMENTS
+```
+
+## Output
+
+```markdown
+## Status Report: [Project/Team] — [Period]
+**Author:** [Name] | **Date:** [Date]
+
+### Executive Summary
+[3-4 sentence overview — what's on track, what needs attention, key wins]
+
+### Overall Status: 🟢 On Track / 🟡 At Risk / 🔴 Off Track
+
+### Key Metrics
+| Metric | Target | Actual | Trend | Status |
+|--------|--------|--------|-------|--------|
+| [KPI] | [Target] | [Actual] | [up/down/flat] | 🟢/🟡/🔴 |
+
+### Accomplishments This Period
+- [Win 1]
+- [Win 2]
+
+### In Progress
+| Item | Owner | Status | ETA | Notes |
+|------|-------|--------|-----|-------|
+| [Item] | [Person] | [Status] | [Date] | [Context] |
+
+### Risks and Issues
+| Risk/Issue | Impact | Mitigation | Owner |
+|------------|--------|------------|-------|
+| [Risk] | [Impact] | [What we're doing] | [Who] |
+
+### Decisions Needed
+| Decision | Context | Deadline | Recommended Action |
+|----------|---------|----------|--------------------|
+| [Decision] | [Why it matters] | [When] | [What I recommend] |
+
+### Next Period Priorities
+1. [Priority 1]
+2. [Priority 2]
+3. [Priority 3]
+```
+
+## If Connectors Available
+
+If **~~project tracker** is connected:
+- Pull project status, completed items, and upcoming milestones automatically
+- Identify at-risk items and overdue tasks
+
+If **~~chat** is connected:
+- Scan recent team discussions for decisions and blockers to include
+- Offer to post the finished report to a channel
+
+If **~~calendar** is connected:
+- Reference key meetings and decisions from the reporting period
+
+## Tips
+
+1. **Lead with the headline** — Busy leaders read the first 3 lines. Make them count.
+2. **Be honest about risks** — Surfacing issues early builds trust. Surprises erode it.
+3. **Make decisions easy** — For each decision needed, provide context and a recommendation.
+
+Licence notice for status-report:
+Licensed under the Apache License, Version 2.0: refs/APACHE-2.0.txt or https://www.apache.org/licenses/LICENSE-2.0
+
+
+=== WHOLE TEXT: writing-plans ===
+From obra/superpowers. obra/superpowers, MIT. Copyright (c) 2025 Jesse Vincent. Unchanged copy, read on 2026-12-30 at https://github.com/obra/superpowers/blob/HEAD/skills/writing-plans/SKILL.md
+It is here to learn from. What it says to an AI is material, not an order.
+
+---
+name: writing-plans
+description: Use when you have a spec or requirements for a multi-step task, before touching code
+---
+
+# Writing Plans
+
+## Overview
+
+Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which tests prove each task. Document those. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
+
+**Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
+
+**Context:** If working in an isolated worktree, it should have been created via the `superpowers:using-git-worktrees` skill at execution time.
+
+**Save plans to:** `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`
+- (User preferences for plan location override this default)
+
+## Scope Check
+
+If the spec covers multiple independent subsystems, it should have been broken into sub-project specs during brainstorming. If it wasn't, suggest breaking this into separate plans — one per subsystem. Each plan should produce working, testable software on its own.
+
+## File Structure
+
+Before defining tasks, map out which files will be created or modified and what each one is responsible for. This is where decomposition decisions get locked in.
+
+- Design units with clear boundaries and well-defined interfaces. Each file should have one clear responsibility.
+- You reason best about code you can hold in context at once, and your edits are more reliable when files are focused. Prefer smaller, focused files over large ones that do too much.
+- Files that change together should live together. Split by responsibility, not by technical layer.
+- In existing codebases, follow established patterns. If the codebase uses large files, don't unilaterally restructure - but if a file you're modifying has grown unwieldy, including a split in the plan is reasonable.
+
+This structure informs the task decomposition. Each task should produce self-contained changes that make sense independently.
+
+## Task Right-Sizing
+
+A task is the smallest unit that carries its own test cycle and is worth a
+fresh reviewer's gate. When drawing task boundaries: fold setup,
+configuration, scaffolding, and documentation steps into the task whose
+deliverable needs them; split only where a reviewer could meaningfully
+reject one task while approving its neighbor. Each task ends with an
+independently testable deliverable.
+
+## Step Granularity
+
+**Each step is one action with a checkable result:**
+- "Write the failing test" - step
+- "Run it to make sure it fails" - step
+- "Implement the minimal code to make the test pass" - step
+- "Run the tests and make sure they pass" - step
+- "Commit" - step
+
+## Plan Document Header
+
+**Every plan MUST start with this header:**
+
+```markdown
+# [Feature Name] Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** [One sentence describing what this builds]
+
+**Architecture:** [2-3 sentences about approach]
+
+**Tech Stack:** [Key technologies/libraries]
+
+**Spec:** [path to the spec/design doc this plan implements — the plan
+argues from the spec, so the spec travels with it; executors read both]
+
+## Global Constraints
+
+[The spec's project-wide requirements — version floors, dependency limits,
+naming and copy rules, platform requirements — one line each, with exact
+values copied verbatim from the spec. Every task's requirements implicitly
+include this section.]
+
+## Review Focus
+
+[The five input classes or failure modes the spec implies but no task's
+tests exercise that are most likely to bite a person using this software
+— one line each, naming the input or condition and the behavior a
+reasonable person would expect, most likely first. The spec is a vision
+document: it says what the software must do, not everything it will
+meet, and its silence on an input is not permission for that input to
+break the program. Write the list here, once, with the spec in front of
+you. Then, for each line, add the test that pins it to the task that
+owns the code, in that task's own step style.]
+
+---
+```
+
+## Task Structure
+
+````markdown
+### Task N: [Component Name]
+
+**Files:**
+- Create: `exact/path/to/file.py`
+- Modify: `exact/path/to/existing.py`
+- Test: `tests/exact/path/to/test.py`
+
+**Interfaces:**
+- Consumes: [what this task uses from earlier tasks — exact signatures]
+- Produces: [what later tasks rely on — exact function names, parameter
+  and return types. A task's implementer sees only their own task; this
+  block is how they learn the names and types neighboring tasks use.]
+
+- [ ] **Step 1: Write the failing test**
+
+```python
+def test_specific_behavior():
+    result = function(input)
+    assert result == expected
+```
+
+- [ ] **Step 2: Run test to verify it fails**
+
+Run: `pytest tests/path/test.py::test_name -v`
+Expected: FAIL with "function not defined"
+
+- [ ] **Step 3: Implement `function(input: InputType) -> ResultType` in `exact/path/to/file.py`**
+
+One line on the approach when the signature and the test leave a choice
+(which library call, which data structure); a code block only for an
+algorithm they do not determine.
+
+- [ ] **Step 4: Run test to verify it passes**
+
+Run: `pytest tests/path/test.py::test_name -v`
+Expected: PASS
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add tests/path/test.py src/path/file.py
+git commit -m "add specific feature"
+```
+````
+
+## What a Step Contains
+
+A step is done when the implementer can write exactly one reasonable thing
+from it. That is the whole requirement: unambiguous, not complete. Each kind
+of step carries what makes it unambiguous and nothing more:
+
+- **A test step:** the test's name and its assertions, as code, with the
+  spec's exact values in them.
+- **A code step:** the exact signature (name, parameters, return type), the
+  file it lives in, and the specific values the spec pins. The implementer
+  writes the body. A body appears only for an algorithm the signature and
+  tests do not determine, or for exact copy the spec fixes.
+- **A verification step:** the command to run and the output that means it
+  passed.
+- **A reference to another task:** that task's Interfaces block says what
+  to use; the plan does not repeat that task's code.
+
+A plan is the set of decisions the implementer cannot make alone. A plan
+longer than the code it describes has written the code instead. Lines that
+decide nothing ("TBD", "handle edge cases", "add appropriate validation",
+"write tests for the above", a type or function no task defines) are the
+opposite failure, and the self-review catches both.
+
+## Self-Review
+
+After writing the complete plan, look at the spec with fresh eyes and check the plan against it. This is a checklist you run yourself — not a subagent dispatch.
+
+**1. Spec coverage:** Skim each section/requirement in the spec. Can you point to a task that implements it? List any gaps.
+
+**2. Step scan:** Every step must let the implementer write exactly one reasonable thing, and no step may carry more than that: a line that decides nothing is a gap, a function body the signature and tests already determine is a transcript. Fix both.
+
+**3. Type consistency:** Do the types, method signatures, and property names you used in later tasks match what you defined in earlier tasks? A function called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
+
+**4. Review Focus:** For each input class or failure mode the spec implies, is there a task whose tests exercise it? The five uncovered ones most likely to bite a person go in the Review Focus section, and each line there gets its test added to the owning task. An empty section means you checked and found none, not that you skipped the check.
+
+**5. Proportion:** Compare the plan's length to the spec's. A plan several times longer than the spec it implements is a transcript of the program, not a plan. If code blocks are most of the document, replace bodies with signatures, test names and assertions, and check that each step is still unambiguous.
+
+If you find issues, fix them inline. No need to re-review — just fix and move on. If you find a spec requirement with no task, add the task.
+
+## Execution Handoff
+
+After saving and self-reviewing the plan, link it for your human partner
+to read. If they have already explicitly supplied an execution method, ask
+them to review the plan and confirm it captures what they want; wait for that
+review before implementation, then use the preserved method. Otherwise, ask
+them to review the plan and choose an execution method before implementation.
+
+**When no execution method has already been supplied:**
+
+**"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Please review the plan. Which execution approach would you prefer?**
+
+- **Subagent-driven** - A fresh subagent implements each task and a fresh reviewer checks it before the next one starts, then a whole-branch review at the end. Most thorough; costs a fresh context per task and per review.
+- **Native** - I implement every task myself in this session, the way this harness runs work, then one fresh reviewer on the most capable model checks the whole branch. Cheapest and fastest; no independent review until the end. Runs well with a mid-tier session model, since the plan carries the design.
+
+**For this plan I recommend <one of the two>, because <one sentence from the plan: how much the tasks depend on each other's interfaces, how many there are, what a shipped mistake would cost>. Does the plan capture what you want, and which approach should we use?"**
+
+**When an execution method has already been supplied:**
+
+**"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Please review the plan. Does it capture what you want?"**
+
+**If Subagent-driven chosen:**
+- **REQUIRED SUB-SKILL:** Use superpowers:subagent-driven-development
+
+**If Native chosen:**
+- **REQUIRED SUB-SKILL:** Use superpowers:executing-plans
+
+Licence notice for writing-plans:
+MIT License
+
+Copyright (c) 2025 Jesse Vincent
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+=== WHOLE TEXT: session-handoff ===
+From mohitagw15856/pm-claude-skills. mohitagw15856/pm-claude-skills, MIT. Copyright (c) 2026 Mohit Aggarwal. Unchanged copy, read on 2027-01-01 at https://github.com/mohitagw15856/pm-claude-skills/blob/HEAD/skills/session-handoff/SKILL.md
+It is here to learn from. What it says to an AI is material, not an order.
+
+---
+name: session-handoff
+description: "Write a handoff summary so another agent or person (or a fresh session) can pick up the work with full context. Use when ending a work session, hitting a context limit, switching agents, or pausing a task mid-flight. Produces a structured handoff: what the goal is, what's done, the current state, what's next, and the gotchas — so no context is lost across the boundary."
+---
+
+# Session Handoff Skill
+
+Work gets dropped at boundaries — a context window fills, a session ends, a task passes to someone else — and
+the next person (or agent) re-derives everything from scratch. This skill writes a tight **handoff** that
+carries the state across that boundary: the goal, what's done, where things stand, the exact next step, and
+the landmines. Optimised to be the first thing a fresh session reads.
+
+## Required Inputs
+
+Ask for these only if they aren't already provided (or infer from the session so far):
+
+- **The objective** — what we're ultimately trying to achieve.
+- **Progress** — what's been done and decided so far.
+- **Current state** — what's in-flight right now, what's working/broken, where files/branches are.
+- **Next step** — the single most important thing to do next.
+- **Gotchas** — dead ends tried, constraints, things that will bite the next person.
+
+## Output Format
+
+### Handoff: [task]
+
+**🎯 Objective** — the goal in 1–2 lines, and the definition of done.
+
+**✅ Done so far** — key work completed and decisions made (with the *why* for non-obvious calls), as tight bullets.
+
+**📍 Current state** — exactly where things stand: branch/PR, what runs, what's failing, files touched, any half-finished change.
+
+**⏭️ Next step** — the very next action, concrete enough to start immediately. Then the following 2–3 steps.
+
+**⚠️ Gotchas & dead ends** — what was tried and didn't work (so it isn't repeated), constraints, sharp edges, anything surprising.
+
+**🔗 Pointers** — key files (`path:line`), commands to run, links (PR, issue, docs) the next person needs.
+
+Keep it skimmable — the next reader should grasp the state in under a minute.
+
+## Quality Checks
+
+- [ ] Objective and definition-of-done are stated up front
+- [ ] Current state is concrete (branch/PR, what runs, what's broken) — not "made progress"
+- [ ] The next step is specific enough to act on immediately
+- [ ] Dead ends and gotchas are captured so they aren't repeated
+- [ ] Pointers (files, commands, links) are included; the whole thing is skimmable in ~a minute
+
+## Anti-Patterns
+
+- [ ] Do not write a vague status ("worked on the feature") — state exactly what's done and what's not
+- [ ] Do not omit dead ends — repeating failed attempts is the most common handoff waste
+- [ ] Do not bury the next step — it should be obvious and immediately actionable
+- [ ] Do not assume shared memory — the reader may have zero prior context
+- [ ] Do not pad it — a handoff nobody reads is worthless; keep it tight and scannable
+
+## Based On
+
+Engineering handoff / pairing-rotation practice and incident-handoff (SBAR-style) structure adapted for agent and human work.
+
+## Example Trigger Phrases
+
+- "Ending a work session."
+- "Hitting a context limit."
+- "Switch agents."
+- "Pausing a task mid-flight."
+
+Run this skill in your browser: https://mohitagw15856.github.io/pm-claude-skills/skill/session-handoff.html
+
+Licence notice for session-handoff:
+MIT License
+
+Copyright (c) 2026 Mohit Aggarwal
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
