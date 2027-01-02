@@ -1561,3 +1561,422 @@ const KINDS = {
 ]
 }
 };
+/* The agent's steps in the report's line, in the order they are really done: "job|side" as in job-data.json, whose words they are. What belongs to another piece of work is left out. Made by site-build/round28/steps28.py */
+const STEPS = {
+"Product manager|Cross-team work": [
+"Split a plan into tasks in order",
+"Draw who hands what to whom",
+"Chase late work and clear what blocks it"
+],
+"Product manager|Roadmap and strategy": [
+"Read requests from sales and support",
+"Score new ideas and rank them",
+"Update the roadmap when things change"
+],
+"Product manager|Clear writing": [
+"Write the weekly progress update",
+"Shorten long messages before sending"
+],
+"Product manager|Aligning people": [
+"List who must agree and who decides",
+"Prepare a talk with someone who says no",
+"Write down what was agreed, and by whom"
+],
+"Product manager|Deciding with data": [
+"Read last week's product numbers",
+"Find out why a number moved",
+"Plan the next test with the team"
+],
+"Product manager|User insight": [
+"Write questions for user interviews",
+"Sum up each interview in one page",
+"Sort feedback into themes and count it"
+],
+"Product manager|AI fluency": [
+"Gather the background an AI needs",
+"Question a plan before AI starts on it",
+"Turn a repeated job into an AI skill"
+],
+"Product manager|Product specs": [
+"Write the first draft of a spec",
+"List what the first version leaves out",
+"Write how each feature will be checked"
+],
+"Product manager|Launches": [
+"Write the launch plan, day by day",
+"Ask what could go wrong on the day",
+"Check if the release is ready to go"
+],
+"Data analyst|SQL": [
+"Write queries for new questions",
+"Check that the totals add up",
+"Speed up a slow query"
+],
+"Data analyst|Dashboards": [
+"Build a new dashboard",
+"Make a crowded page easy to read",
+"Refresh the numbers for Monday"
+],
+"Data analyst|Working with teams": [
+"Turn a vague request into one question",
+"Agree what a number means with a team",
+"Write one update for several teams"
+],
+"Data analyst|Explaining findings": [
+"Write up what an analysis found",
+"Explain a hard idea in one picture",
+"Check an analysis before it goes out"
+],
+"Data analyst|Defining metrics": [
+"Pick the few numbers a team will follow",
+"Write down how a number is counted",
+"Set a target for a number"
+],
+"Data analyst|Python or R": [
+"Look over a new file for problems",
+"Clean a messy file",
+"Draw charts from a table"
+],
+"Data analyst|Data warehouse": [
+"Load a new file into the warehouse",
+"Set up a table that updates itself",
+"Write down what the key tables mean"
+],
+"Data analyst|Data modeling": [
+"Build a table others can reuse",
+"Write tests that catch bad data",
+"Check what a change would break"
+],
+"Data analyst|Data quality": [
+"Check new data before anyone uses it",
+"Find rows that are missing or doubled",
+"Trace a wrong number to where it began"
+],
+"Marketing manager|Cross-team work": [
+"Plan who hears what, and when",
+"Write one update for each team",
+"Check what is ready before launch day"
+],
+"Marketing manager|Measuring results": [
+"Collect the numbers from every channel",
+"Check that the numbers are right",
+"Write the weekly results report"
+],
+"Marketing manager|Bringing in revenue": [
+"Match new deals to their campaigns",
+"Compare ad claims with real sales",
+"Say which channel brought in money"
+],
+"Marketing manager|Campaign planning": [
+"Write the brief for a campaign",
+"Split the budget between channels",
+"Pick which ad ideas to test next"
+],
+"Marketing manager|Writing": [
+"Write the weekly email to customers",
+"Check every claim before it goes out",
+"Get a text approved by others"
+],
+"Marketing manager|Helping sales": [
+"Bring the sheet on a rival up to date",
+"Write answers to common objections",
+"Prepare a seller for one big call"
+],
+"Marketing manager|AI fluency": [
+"Turn a long guide into rules for AI",
+"Write down a task so AI can repeat it",
+"Get first drafts out of AI"
+],
+"Marketing manager|Content creation": [
+"Choose next week's topics",
+"Write one long article",
+"Cut a long piece into short posts"
+],
+"Account executive|Working with teams": [
+"Brief the engineer before a demo",
+"Write a deal update for your boss",
+"Hand a new customer to the care team"
+],
+"Account executive|Finding customers": [
+"Build a list of companies to call",
+"Read up on one company",
+"Write first emails to new people"
+],
+"Account executive|Running the deal": [
+"Write to customers after each call",
+"Write the offer for a customer",
+"Say which deals will close this month"
+],
+"Account executive|Winning executives": [
+"Map who decides at a customer",
+"Find a way in to someone you need",
+"Prepare your pitch for a top boss"
+],
+"Account executive|CRM": [
+"Write up every call and meeting",
+"Correct amounts and closing dates",
+"Set reminders for the next steps"
+],
+"Account executive|Selling on value": [
+"Check if a company is a good fit",
+"Plan the questions for a first call",
+"Work out what the problem costs them"
+],
+"Account executive|Negotiating": [
+"Prepare for a talk about price",
+"List what to ask for in return",
+"Answer a request for a discount"
+],
+"Software engineer|Coding": [
+"Build the next small feature",
+"Tidy one messy part of the code",
+"Release the week's changes to users"
+],
+"Software engineer|Explaining clearly": [
+"Draw how one part of the system works",
+"Explain a change to people outside tech",
+"Update the notes on how the code works"
+],
+"Software engineer|Distributed systems": [
+"Plan for twice as many users",
+"Check what happens when one part fails",
+"Set how long one part waits for another"
+],
+"Software engineer|Building with AI": [
+"Plan a feature before the AI codes it",
+"Give the AI the right files and rules",
+"Test the AI feature on real questions"
+],
+"Software engineer|Cloud": [
+"Choose the cloud service that fits a job",
+"Write the files that set up the cloud",
+"Put a new small app online"
+],
+"Software engineer|Testing": [
+"Write tests for new code",
+"Find why a test fails only sometimes",
+"Click through the site before a release"
+],
+"Software engineer|API design": [
+"Design how other programs ask for data",
+"Build and connect a new request",
+"Write the how-to for people who connect"
+],
+"Software engineer|Running live systems": [
+"Add signals that show trouble early",
+"Quiet the alarms that mean nothing",
+"Write what to do when a part breaks"
+],
+"Software engineer|System design": [
+"Compare two ways to build something",
+"Write the design before a big change",
+"Look for how it could be attacked"
+],
+"Consultant|Client communication": [
+"Prepare questions for a new client",
+"Answer the client's emails",
+"Write the weekly update to the client"
+],
+"Consultant|Client reports": [
+"Put the story in order before the slides",
+"Turn the findings into slides",
+"Make all the slides look alike"
+],
+"Consultant|AI fluency": [
+"Give the AI the background it needs",
+"Let the AI question your plan",
+"Turn a weekly chore into an AI skill"
+],
+"Consultant|Managing workstreams": [
+"Split new work into clear steps",
+"Chase people for what is late",
+"Write the weekly status report"
+],
+"Consultant|Data into insight": [
+"Clean up a messy table from the client",
+"Look for what stands out in the data",
+"Write what the numbers mean"
+],
+"Consultant|Solving problems": [
+"Split a big question into small ones",
+"Look up facts about a market",
+"Write one page that asks for a decision"
+],
+"Consultant|Finding out the need": [
+"Plan the workshop with the client's team",
+"Draw how the work runs today",
+"Turn the notes into a list of needs"
+],
+"Consultant|Setting up systems": [
+"Turn the client's rules into settings",
+"Move the client's old data in",
+"Write the tests the client will run"
+],
+"Financial analyst|Reporting to leaders": [
+"Update the profit and loss pages",
+"Add a note under each big change",
+"Turn the numbers into slides"
+],
+"Financial analyst|Forecasting": [
+"Put real numbers into the forecast",
+"Update the full-year forecast",
+"Build best, middle and worst cases"
+],
+"Financial analyst|Explaining variance": [
+"Compare real spending with the budget",
+"Split the biggest gap into its causes",
+"Write the reasons for the big gaps"
+],
+"Financial analyst|Excel": [
+"Clean a messy data export",
+"Build a summary table from raw rows",
+"Find broken formulas in a sheet"
+],
+"Financial analyst|Dashboards": [
+"Check that last night's data arrived",
+"Build a page with the main numbers",
+"Make a crowded page easy to read"
+],
+"Financial analyst|ERP systems": [
+"Enter approved budget changes",
+"Copy real costs into the new forecast"
+],
+"Financial analyst|Automating reports": [
+"Look for steps that waste time",
+"Retype numbers into the weekly report",
+"Send the same report to the same people"
+],
+"Financial analyst|Financial modeling": [
+"Fill the model with new numbers",
+"Check that the model still adds up",
+"Test what happens if sales drop"
+],
+"Financial analyst|Decision analysis": [
+"Compare two suppliers on full cost",
+"Find the guess the answer hangs on",
+"Write one page that asks for a yes or no"
+],
+"Project manager|Planning": [
+"Break new work into small tasks",
+"Ask people how long their work takes",
+"Match this week's work to the people"
+],
+"Project manager|Spotting risks": [
+"Think through what could go wrong",
+"Update the list of risks",
+"Write a backup plan for a big risk"
+],
+"Project manager|Budget control": [
+"Log new bills and signed orders",
+"Match your numbers with finance's",
+"Work out how much money is left"
+],
+"Project manager|Keeping clients close": [
+"Plan who needs to hear what",
+"Prepare a hard talk with a client",
+"Get a yes for a change of plan"
+],
+"Project manager|Cross-team work": [
+"Split shared work into clear tasks",
+"Draw who hands what to whom",
+"Chase work other teams owe you"
+],
+"Project manager|Status reports": [
+"Collect updates from the team",
+"Write the weekly status report",
+"List the decisions leaders must make"
+],
+"Project manager|Clear writing": [
+"Write up what the meeting decided",
+"Cut a long message down to the point"
+],
+"Recruiter|Finding candidates": [
+"Search for people who fit an open role",
+"Write first messages to new people",
+"Write follow-ups to people gone quiet"
+],
+"Recruiter|Working with managers": [
+"Write the job post",
+"Write interview questions and scores",
+"Tell managers how the search is going"
+],
+"Recruiter|Running the search": [
+"Read applications and pick who to call",
+"Book interviews that suit everyone",
+"Plan a new hire's first week"
+],
+"Recruiter|Closing offers": [
+"Work out a fair pay package",
+"Write the offer letter",
+"Prepare for a talk about more pay"
+],
+"Recruiter|Applicant tracking": [
+"Add new people to the candidate list",
+"Write notes after each call",
+"Move everyone to the right step"
+],
+"Recruiter|Fair screening": [
+"Write one score sheet for a role",
+"Read applications against the job",
+"Turn interview notes into scores"
+],
+"Recruiter|Clear writing": [
+"Write updates for busy managers",
+"Cut a long message down to the point"
+],
+"Recruiter|Pipeline reports": [
+"Count people at each step of the search",
+"Find where people drop out, and why",
+"Write the weekly hiring report"
+],
+"Recruiter|Candidate experience": [
+"Prepare people for their interview",
+"Write to people who are still waiting",
+"Write a kind no to people not chosen"
+],
+"UX designer|User flows": [
+"Map how people do it today",
+"Find the step where people give up",
+"Draw the steps of a new flow"
+],
+"UX designer|Explaining decisions": [
+"Write down why you chose this design",
+"Link the design to a business goal",
+"Make slides for the design review"
+],
+"UX designer|Figma": [
+"Draw new screens in Figma",
+"Clean up a messy file",
+"Hand the screens to the developers"
+],
+"UX designer|Portfolio": [
+"Save sketches and notes as you work",
+"Write up one project as a story",
+"Build your portfolio site"
+],
+"UX designer|Prototyping": [
+"Sketch rough ideas for a screen",
+"Make a clickable version of an idea",
+"Design the empty and error screens"
+],
+"UX designer|User research": [
+"Plan a small test of a design",
+"Write the questions for user talks",
+"Sort the notes and rank the problems"
+],
+"UX designer|Design systems": [
+"Find parts that should be the same",
+"Build a new part with all its states",
+"Write when to use each part"
+],
+"UX designer|AI fluency": [
+"Write down what the AI must know",
+"Test your plan with hard questions",
+"Try out screen ideas with AI"
+],
+"UX designer|Accessibility": [
+"Check color contrast and text size",
+"Use a page with only the keyboard",
+"Write down what to fix and how"
+]
+};
