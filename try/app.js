@@ -1,6 +1,6 @@
 /* The path: open -> six sliders -> the finished report -> fold it, change the five decisions (bench.js) -> done, with three choices -> share or the next skill. One state object, one view at a time. */
 const $ = s => document.querySelector(s), app = $("#app"), esc = X_;
-const LINK = "https://claude.ai/artifact/7Q38kvmgk1QpqGd3TktxVw"; /* the page's own address, for the post */
+const LINK = "https://yuhyahliu.github.io/first-push/try/"; /* the page's own address, for the post */
 const KIND = {"next-skill":"hexagon", "weekly-rivals":"metro", "own-skill":"compass"}, ORDER = ["next-skill", "weekly-rivals", "own-skill"];
 const DOES = {"next-skill":"Keeps watch for you", "weekly-rivals":"Does the work for you", "own-skill":"Yours, from scratch"};
 /* why the subject changes, said before it does */
