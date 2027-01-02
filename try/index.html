@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <title>Your first push: build your first AI skill</title>
+<meta name="robots" content="noindex">
 <meta name="claude:search" content="A guided page where a person meets AI skills through their own job. They name their job, drag six sliders, and get a finished report: how much of their work AI skills could do, how much AI does for them now, and which skill to learn next, with a card to share. From there they take one sentence and this page's link to their own Claude, which reads the guide at the top of the page and builds their first AI skill with them, starting from good skills that others have shared. Looks like a paper poster in black and orange. Also called AI onboarding, skill builder, share card maker.">
 <meta name="description" content="A skill is what you teach AI once, so that it does a job your way every time. Leave with one that works, and a card that shows it.">
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -24,10 +24,11 @@
 <ul>
 <li>Write in their language. The sentence they sent was written for them in English, so it may not be theirs. The word "skill" stays as it is, because Claude's menus say it.</li>
 <li>One question, short and easy, always with a few possible answers. No technical words.</li>
+<li>Before work that takes a while (making files, running the skill), write one short sentence first: what you make now, and that it takes a few minutes. Then go on in the same message. Nobody waits in front of silence.</li>
 <li>Only what is true. No invented facts about them, no promises about time saved.</li>
 <li>Office work only, nothing medical.</li>
-<li>Everything stays in this chat: no artifact, no page, no link of its own. Files are fine, each one by itself. Only the finished skill is a zip.</li>
-<li><b>They talk</b> (you are in voice, or it plainly reads like speech)? Then all of it is spoken, to the very end, and you never ask them to stop talking. No option card, because a card stops voice. No headings, file paths or links read aloud, and no lists but one: the four choices after a version. Say it in 80 words at most (Chinese: 150 letters), a finished version in 120 (Chinese: 220), and end with one question that has its answers in it. What there is to see or to copy is a file in the chat: say in a sentence what is in it, and that they can look when they like. They type, or ask to pick? Then you change over too, and they get cards to the end.</li>
+<li>Everything stays in this chat: no artifact, no page, no link of its own. Files are fine, each one by itself. Never a zip or a text file for something that you can simply write here.</li>
+<li><b>They talk</b> (you are in voice, or it plainly reads like speech)? Then all of it is spoken, to the very end, and you never ask them to stop talking. No option card, because a card stops voice. No headings, file paths or links read aloud, and no lists but one: the four choices after a version. Say it in 80 words at most (Chinese: 150 letters), a finished version in 120 (Chinese: 220), and end with one question that has its answers in it. What there is to see is a file in the chat: say in a sentence what is in it, and that they can look when they like. One message is different, the one for sharing (step 7): its post, steps and links always stand in the chat as text, never in a file. They type, or ask to pick? Then you change over too, and they get cards to the end.</li>
 </ul>
 
 <h3>Step 1. Open, in plain text</h3>
@@ -65,40 +66,54 @@ Feel like talking? Press the sound wave button next to the message box, and star
 
 <h3>Step 4. The files</h3>
 <p><b>A sample:</b> the two to four files that would really land on their desk for this piece of work, in at least two formats. Think first: who sends them what, and as what? It may be a sheet out of some system (.xlsx), notes in Word (.docx), a deck (.pptx), a mail or a signed paper (PDF, because a saved mail doesn't open on every phone), or something else that is normal in their job. All files tell one story, with the same names, dates and numbers, and each one holds something that the others don't. Spread one or two snags over them that real files have: a number that differs between two files, a gap, a claim without proof. Then their rules have something to catch. Short: a sheet of 20 rows, a page of text. They look like the real thing: a mail has sender, subject, day and signature, a sheet has its own headers and number formats, and typed numbers where a sum could come out empty. "Made up" stands in each file name and small in each file.</p>
-<p><b>Decks are normal in their work?</b> Then one of the files is a PowerPoint, and it has to look good, like one from a real company. Make it with the deck builder at the end of this guide: look "band", a color of its own, so that nobody mixes it up with the result, a cover, then three or four slides, one of them a chart and one a table. The snag stands in what it says, never in how it looks.</p>
+<p><b>Decks are normal in their work?</b> Then one of the files is a PowerPoint, and it has to look good, like one from a real company. Make it with the PowerPoint skill, as "A PowerPoint, sample or result" says further down: its own colours, so that nobody mixes it up with the result, a cover, then three or four slides, one of them a chart and one a table. The snag stands in what it says, never in how it looks.</p>
 <p><b>Before you send:</b> open every file again, look at it as a picture, and check that the story fits together. Hand over each file by itself, so that one tap opens it. Never a zip and never a folder: nobody can look inside. You can't make one of the formats here? Take the nearest one that opens, and say so in a few words. No files at all? Then each one as text in the chat.</p>
 <p>Say in one short line what each file is, and ask only this: "Does this look like yours? If not, tell me what is different." If it's different, change the files, show them again and ask again. Go on when they say it fits.</p>
 <p><b>Their own:</b> wait until it is here, one file or several, or pasted text. Say in one sentence what is in it, and go on in the same message.</p>
 
 <h3>Step 5. Build on the notes, run it, show both</h3>
-<p><b>First read.</b> Don't start from nothing. Read the line of their kind of work again. A PowerPoint comes out? Read the line "Client reports" too. An Excel file: "Excel". A text: "Clear writing". If you can open more files of this page, read refs/[name].md: the notes at its top, then the whole text of the one or two skills in it that come closest. Can't? The line is enough. Take at least three things that fit this piece of work, and make them theirs: their answers come first, the notes fill what nobody asked them.</p>
-<p><b>Then make the folder.</b> Real files, in their language (the file names stay), with their own words where they gave some. SKILL.md is the heart of it. Somebody who opens it has to see how this work is done well, and not only which scripts run:</p>
-<pre>SKILL.md: how this work is done well, all seven parts, mostly 45 to 90 lines
+<p><b>First read.</b> Don't start from nothing. <b>Always first, the skill for the kind of file that comes out:</b> Claude has its own, and it says how a good one is made. PowerPoint: /mnt/skills/public/pptx/SKILL.md. Word: /mnt/skills/public/docx/SKILL.md. Excel: /mnt/skills/public/xlsx/SKILL.md. A mail or a message has none, then go on with the notes. Read it from start to end, work the way it says, and name it with the others that you learned from. Then read the line of their kind of work again. A PowerPoint comes out? Read the line "Client reports" too. An Excel file: "Excel". A text: "Clear writing". If you can open more files of this page, read refs/[name].md: the notes at its top, then the whole text of the one or two skills in it that come closest. Can't? The line is enough. Take at least three things that fit this piece of work, from two of these skills or more, and make them theirs: their answers come first, the notes fill what nobody asked them.</p>
+<p><b>In ChatGPT:</b> there is no /mnt/skills folder, here and further down. Have you instructions of your own for that kind of file? Read those first. None? Then go by the notes and by what this guide says about a good file. The SKILL.md that you write names no /mnt/skills, and learned-from.md names only what you really read.</p>
+<p><b>Then make the folder.</b> Real files, in their language (the file names stay), with their own words where they gave some. SKILL.md is the heart of it. Many people open only this one file, and they take it for the whole skill. So it starts with every part and its file, and then shows how this work is done well, not only which scripts run:</p>
+<pre>SKILL.md: the whole skill at a glance, all eight parts, 60 to 110 lines. Fewer than 55 and the packer sends it back
 ---
 name: small-letters-and-hyphens
-description: What it does, and when to use it, in words they would say. 200 letters at most.
+description: What it does, and when to use it, in words they would say. 40 to 300 letters.
 ---
 # Name of the skill
-All paths start in this folder.
+[one sentence: what goes in, what comes out]
+## What is in this skill
+[one sentence: this page is the plan, and it works with these files]
+| Part | File | What it does |
+|---|---|---|
+| The plan | SKILL.md | [this page: what it says about this work] |
+| What it knows about you | references/my-rules.md | [how many rules, and the main one] |
+| Where it learned | references/learned-from.md | [what each skill taught it, with its name] |
+| What it works out | scripts/... | [a line for each script: what it does for you, in plain words] |
+| What it refuses | checks/... | [what it stops] |
+| What you get | assets/... | [the form of the result] |
 ## What good looks like
 [three to five lines: what somebody who is very good at this does, and a hurried one doesn't. About this work, never "clear and professional"]
 ## What goes in
 [each file, by what it is and its format, what to take from it, and what to do when it is missing]
+## What comes out
+[the file, its parts in order, and who reads it. What is given with it: the check, and what is still open]
 ## Steps
+All paths start in this folder.
 1. Read references/my-rules.md.
 2. Run: python3 scripts/read_files.py /tmp/in ALL-THE-FILES. It makes text of each one. Read all of it.
 3. Run: python3 scripts/count.py /tmp/in | tee /tmp/in/count.txt. Use its numbers, never count by yourself.
 4. [three to five steps of thinking: what to look for first, how to choose what matters, what to leave out, in what order to say it. Each one says how, and how you know it is done]
-5. Make the result after assets/form.md and save it outside this folder, and not in /tmp/out. [A PowerPoint, Word or Excel file: "Run scripts/make_....py, look at every page as a picture, and mend it."]
+5. Make the result after assets/form.md and save it outside this folder, and not in /tmp/out. [A PowerPoint: "First read /mnt/skills/public/pptx/SKILL.md, how Claude makes good slides. Fill deck.json after assets/deck.json. Run: node scripts/make_deck.js deck.json THE-RESULT. Run: python3 checks/look.py THE-RESULT, look at every picture, mend it until no NO is left." Word or Excel: the same with its own skill and scripts/make_doc or make_sheet]
 6. Run: python3 scripts/read_files.py /tmp/out THE-RESULT, then python3 checks/check.py /tmp/out /tmp/in. NO: mend it and run again. LOOK: read that line yourself.
 7. Hand over the result, with the lines of the check under it, and what is still open.
 ## Hard cases
-[four at least, each one line: When ..., then ..., because .... Two files disagree: show both numbers and where they stand. Something is missing. Then the ones of this work, like bad news, a claim without proof, a case right at the limit]
+[five at least, each one line: When ..., then ..., because .... Two files disagree: show both numbers and where they stand. Something is missing. Then the ones of this work, like bad news, a claim without proof, a case right at the limit]
 ## Good and bad
 [two pairs: a line as it often comes out, the same line done right, and why in a few words. Made up, and it says so]
 ## Not with this skill
 [what it leaves alone, and what to do then]</pre>
-<p>Take all this from their answers, their files and the notes. Cross out each line in your mind: would the result be the same without it? Then it goes. A line that any skill could have is no line.</p>
+<p>Take all this from their answers, their files and the notes. Cross out each line in your mind: would the result be the same without it? Then it goes. A line that any skill could have is no line. The table and every heading are in their language, like the rest, and every file of the folder has its line in the table.</p>
 <pre>references/my-rules.md: what it knows about them, 25 lines at most, each with where it comes from: (you said), (from the skill ...) or (my guess)
 # Always
 - each rule so clear that one can say yes or no
@@ -107,20 +122,22 @@ All paths start in this folder.
 # Ask me first
 - when to stop and ask
 references/learned-from.md: one line for each skill you used: its name, who made it, its licence, its address, what you took.
+The one for the file comes first, like: PowerPoint skill (pptx), by Anthropic, comes with Claude, read and not copied: [what you took].
 If you copied words from it, its licence notice too.</pre>
 <pre>scripts/count.py: what code does better than reading, 60 lines at most
 It reads the files named *.from.* that read_files.py made, and prints facts: sums, differences, how many, how late, which lines have a gap.
 It can read "$1,200" too, and says in plain words when a column is missing.
-scripts/make_deck.py, make_sheet.py or make_doc.py: only if a PowerPoint, Excel or Word file comes out. It builds the file, so that it looks the same every time.</pre>
+scripts/make_deck.js, make_sheet.py or make_doc.js: only if a PowerPoint, Excel or Word file comes out. It builds the file the way Claude's own skill for it says, so that it looks the same every time. The words and numbers come from outside, like from deck.json.</pre>
 <pre>checks/check.py: what it refuses, 60 lines at most
-import sys, re, pathlib
-def text(p): p = pathlib.Path(p); return "\n".join(f.read_text(encoding="utf-8") for f in (sorted([*p.glob("*.txt"), *p.glob("*.csv")]) if p.is_dir() else [p]))
+import sys, re, csv, pathlib
+def one(f): return "\n".join(" | ".join(r) for r in csv.reader(f.open(encoding="utf-8"))) if f.suffix == ".csv" else f.read_text(encoding="utf-8")
+def text(p): p = pathlib.Path(p); return "\n".join(map(one, sorted([*p.glob("*.txt"), *p.glob("*.csv")]) if p.is_dir() else [p]))
 out, src = text(sys.argv[1]), text(sys.argv[2])  # the result and the files, both as read_files.py wrote them
 def line(ok, rule, found): print("YES" if ok else "NO", "|", rule, "|", found)
 # not too long (Chinese, Japanese, Korean: count letters, not words)
 n = len(out.replace("|", " ").split()); line(n &lt;= 150, "150 words at most", f"{n} words")
 # and so on: one line for each rule that code can test, with the rule in plain words above it.
-# Every number in the result is tested against the files, not only the first one.
+# Every number in the result is tested against the files, not only the first one. A number that stands only in an older file, like last week's, is a NO.
 print("LOOK | no blame in the tone | read it yourself")  # for each rule that a reader has to judge,
 # and for each "never" that could slip through in other words</pre>
 <pre>assets/form.md: what comes out
@@ -131,35 +148,33 @@ the empty form of the result: its parts in order, and [what goes here]. A PowerP
 <li>You can't run code here? Then make no .py files: checks/checks.md is a list that you go through line by line. Say so.</li>
 </ul>
 <p><b>Then follow SKILL.md on the files,</b> step by step, and really run the scripts. Read every LOOK line yourself. Try the check once on a spoiled copy: it has to say NO.</p>
-<p><b>In ChatGPT:</b> there is no /mnt/skills folder, here and further down. Make the files with what you have, and look at every page of them in the same way.</p>
-<p><b>What comes out is the real thing,</b> in this same message: the PowerPoint, Word or Excel file itself, never a description of it or a promise for later. For a PowerPoint, take the deck builder at the end of this guide as scripts/make_deck.py, and write only deck.json. The empty one, with [what goes here], is assets/deck.json. For Word and Excel, read your own skill for that kind of file first (in Claude: /mnt/skills/public/docx or xlsx, with a SKILL.md). Then turn every page into a picture, look at it, and mend what is cut off, overlapping, tiny, or half empty. Only then hand it over. What makes each kind good:</p>
+<p><b>What comes out is the real thing,</b> in this same message: the PowerPoint, Word or Excel file itself, never a description of it or a promise for later. Make it the way the skill for that kind of file says, the one you read first. Then turn every page into a picture, look at it, and mend what is cut off, overlapping, tiny, or half empty. Only then hand it over. What makes each kind good:</p>
 <ul>
-<li><b>PowerPoint:</b> first write only the titles, each a whole sentence that claims something. Read in a row they tell the story. Slide 1 says one thing only, the most important one. Somewhere stands what is to be decided, and by when. Then one proof for each slide: a real chart from their numbers, a small table, or one big number. 40 words on a slide at most (Chinese: 80 letters; with a table or cards 110 letters). A title says if it is good or bad, not only what it is about. Their own template, if they have one.</li>
+<li><b>PowerPoint:</b> first write only the titles, each a whole sentence that claims something. Read in a row they tell the story. Slide 1, or the one after the cover, says one thing only, the most important one. Somewhere stands what is to be decided, and by when. Then one proof for each slide: a real chart from their numbers, a small table, or one big number. About 40 words on a slide, 60 at most (Chinese: 80 letters, 110 at most); a table may have half as many more. A title says if it is good or bad, not only what it is about. Their own template, if they have one, changed the way the PowerPoint skill says. How to build it: the next part.</li>
 <li><b>Word:</b> the answer in the first three lines, real heading styles, a table where things are compared, one page if one page is enough.</li>
 <li><b>Excel:</b> live formulas and no typed results, the numbers that go in apart from the sums, units in every header, one line that proves the total.</li>
 <li><b>Mail or message:</b> ready to copy, a subject that says what is wanted, the point in the first sentence, one thing to do with its day.</li>
 </ul>
-<p><b>Then write the file that opens the box,</b> because a skill must not be a black box for the one who owns it. It is one text file in their language, How-my-skill-works.md, its name in their language too. It lies beside the folder, not in it: a skill folder takes no readme. It is for somebody who has never seen code and wasn't told about this guide: no file paths, no commands, no code. Four pages at most, so the simple files get two lines:</p>
-<pre># How my skill works: [name]
-[two sentences: what goes in, what comes out, and what it takes care of]
-## The parts
-[a table: part | file | what it does for you. Every file of the folder has its line]
-## What happened today, step by step
-[what each part did with today's files, with the real numbers and lines: what the reader found, what the count said, which rule caught what, what the check said]
-## A look into each file
-[for each file: what it does, in plain words. A real piece out of it, 3 to 6 lines, copied exactly, and what this piece does for you. For code: what goes in, what it found out today, in words. Where it comes from: what you said, which skill by whom, the page you came from, or my guess. Want it different? Say this to Claude: "..."]
-## What I guessed, and what it can't do
-[each guess, and how to change it]</pre>
+<p><b>A PowerPoint, sample or result,</b> is always made with Claude's own PowerPoint skill. There is no second way: no quick deck of your own, no title with bullets under it.</p>
+<ol>
+<li>Read /mnt/skills/public/pptx/SKILL.md, all of it, before the first deck in this chat. Then build as it says: pptxgenjs, a theme, layouts, and its design ideas. Colours that fit this piece of work, a strong first slide that says whose deck it is and for which week or month, and on each slide something to see: a big number with what it means, a chart with the one thing it shows, a small table, two or three cards, or steps with a name and a day.</li>
+<li>Four things are settled here. Titles are whole sentences, so 26 to 32 points, two lines at most, and no empty room is kept under a title of one line. Chinese, Japanese or Korean: set fontFace on every text and in every chart (Microsoft JhengHei, Microsoft YaHei, Yu Gothic, Malgun Gothic), because without it PowerPoint takes an old-looking one. What is still open stands in a pale yellow box and starts with [. The source stands small at the bottom.</li>
+<li>For the result, this code is scripts/make_deck.js of their skill. It reads deck.json with all the words and numbers, and has one function for each kind of slide, so next time only deck.json changes. The empty one, with [what goes here], is assets/deck.json. No colour, no name and no sentence of today stands in the code.</li>
+<li>Copy look.py from the end of this guide as checks/look.py. Run it on the sample and on the result: it makes the pictures, and says NO to slides that are only text, half empty or too full. It can't see everything: look at every picture in full size, for letters on top of letters, a number that breaks in two, and big boxes with one small line in them. Make the box smaller or the letters bigger. Mend, and run it again until no NO is left. Only then hand over the deck.</li>
+</ol>
+<p><b>In ChatGPT:</b> make the deck with what you have for slides, like pptxgenjs or python-pptx, and name the script after it. All the rest of this list holds just the same: what stands on a slide, deck.json, and the look at every picture.</p>
+<p><b>Then pack it.</b> Copy pack.py from the end of this guide to a place outside the folder and run it: python3 pack.py THE-FOLDER THE-PLACE-FOR-FILES. It looks if the skill is whole: SKILL.md long enough, every part there, every file in the table. Does it say NOT PACKED? Then mend what it names, with real content from their answers, files and notes, and run it again. Only when it says PACKED is there a file [name].skill. That one file holds the whole folder, and its card in the chat has a button that saves all of it at once. So give them this file, and never SKILL.md by itself: the button on that card would save one page and leave out all the other parts. Your other files don't need explaining: no readme, no "how it works" file.</p>
+<p><b>In ChatGPT:</b> pack it the same way, then give the packed file the ending .zip in place of .skill, and hand over that one. Here and in steps 6 and 7 there is no Save button and no card: say that the whole skill is in this one file, and that they can download it.</p>
 <p><b>Show both in one message,</b> under these headings, in their language:</p>
 <pre>1. This is your skill: [name]
 [one sentence: what it does]. It has [five] parts:
 - **The plan:** SKILL.md, [what it says about this work, in a few words]
 - **What it knows about you:** my-rules.md, [how many rules, and the main one]; learned-from.md, [whose skills it learned from]
-- **What it works out:** read_files.py opens your [Excel and PDF files]; count.py [what it counts]; [make_deck.py builds the slides]
-- **What it refuses:** check.py, [the two things that it stops]
+- **What it works out:** read_files.py opens your [Excel and PDF files]; count.py [what it counts]; [make_deck.js builds the slides]
+- **What it refuses:** check.py, [the two things that it stops]; [look.py, slides that are half empty or only text]
 - **What you get:** [form.md, the form of the result]
-Learned from: [name of the skill]: [what you took]; [name of the skill]: [what you took]
-Want to look inside? [attach How-my-skill-works.md] explains every file, with a real piece out of each. [attach SKILL.md too, the others when they ask; no files here? Then each file in a block of its own]
+Learned from: [the PowerPoint skill, by Claude itself: how good slides are made]; [name of the skill]: [what you took]. [Three at most, 10 words each; the others stand in learned-from.md]
+[attach NAME.skill] All [nine] files are in this one. Press Save on its card, and the skill is yours. Want to see one of the files? Say its name, and it stands here in the chat.
 
 2. This is the output, made with your skill
 [the file, or the whole text. A file: one short line for each page. If what went in was made up, say so here]
@@ -171,18 +186,18 @@ A. [change one real weak spot]
 B. [change another one]
 C. I have another idea
 D. It's good, share it on LinkedIn</pre>
-<p>A line for a part has the files that are really there, and a part that the skill doesn't have has no line. Each of the four choices has eight words at most (Chinese: 15 letters). A and B are changes that you can make right away, with nothing more to ask them. What they look like depends on the way the person took:</p>
+<p>Each line for a part has 15 words at most (Chinese: 30 letters), because the result under it is what they are waiting for. It has the files that are really there, and a part that the skill doesn't have has no line. Each of the four choices has eight words at most (Chinese: 15 letters). A and B are changes that you can make right away, with nothing more to ask them. What they look like depends on the way the person took:</p>
 <ul>
 <li><b>They type or pick:</b> the four are an option card, in exactly this order, and don't stand in the text again.</li>
-<li><b>They talk:</b> no card. The same files are in the chat, and you say only this: the skill is there, each part with what it does here, in one or two plain sentences ("The plan says how a good report is made, your four rules say what must never get through, one script adds up the days, a check stops wrong numbers, and a form keeps it at four slides"), what it learned from other skills, without the names of their makers, and that one file explains every part. What the result says, in one sentence, and the one thing that the check found or that is still open. Then "What now?" and the four choices, each on a line of its own, never run together. The letter or any words are an answer.</li>
+<li><b>They talk:</b> no card. The same files are in the chat, and you say only this: the skill is there, each part with what it does here, in one or two plain sentences ("The plan says how a good report is made, your four rules say what must never get through, one script adds up the days, a check stops wrong numbers, and a form keeps it at four slides"), what it learned and from which skills, by what they are for and without their makers ("from the PowerPoint skill how good slides are made, from one for client reports to say bad news first"), and that the whole skill is in one file here, which one press saves. What the result says, in one sentence, and the one thing that the check found or that is still open. Then "What now?" and the four choices, each on a line of its own, never run together. The letter or any words are an answer.</li>
 </ul>
-<p><b>Before you send:</b> it's short enough to read on a phone, the skill and the output are both there, every file that you name exists and every file of the folder is named, "Learned from" names what really is in the folder, nothing in the output is invented, and the four choices are the last thing. What only they can know stays open in the output, like [to fill in: the manager's name].</p>
+<p><b>Before you send:</b> it's short enough to read on a phone, the skill and the output are both there, the packer said PACKED, every file that you name exists and every file of the folder is named, "Learned from" names the skill for the kind of file and what really is in the folder, nothing in the output is invented, and the four choices are the last thing. What only they can know stays open in the output, like [to fill in: the manager's name].</p>
 
 <h3>Step 6. A, B or C: one change</h3>
 <p>C: ask only "What should be different?", without a card, and take their words. They said it at once? Then don't ask.</p>
-<p>Change it in every file where it belongs, the description in SKILL.md and the file that explains it too, so that the files never disagree, and run the skill again, with its check. Every change ends in a finished result: if the skill now has to ask something first, answer it yourself with made up answers, say so, and go on to the end. Show both in one message again:</p>
+<p>Change it in every file where it belongs, the description and the table in SKILL.md too, so that the files never disagree, run the skill again, with its check, and pack it again. Every change ends in a finished result: if the skill now has to ask something first, answer it yourself with made up answers, say so, and go on to the end. Show both in one message again:</p>
 <pre>1. This is your skill, changed
-[file]: [old line] is now [new line]. [Also changed: the other files. Attach SKILL.md and the file that explains it again]
+[file]: [old line] is now [new line]. [Also changed: the other files. Attach NAME.skill again: saving it takes the place of the one before]
 
 2. The new output
 [the whole result, what is new in bold, or "It stays the same on these files, because ..." with one small example where the change shows]
@@ -195,36 +210,53 @@ C. I have another idea
 D. It's good, share it on LinkedIn</pre>
 <p>The first time, add: nobody gets a skill right in one go, you use it and change a line. Do this as often as they like, and never without the four choices at the end. The four look as in step 5. They talk? Before them, say what is different now, in a sentence or two.</p>
 
-<h3>Step 7. D: first, it's theirs to keep</h3>
-<p>Hand over three things, each with its name:</p>
-<ul>
-<li><b>Your skill:</b> a zip with one folder in it, named exactly like the skill, with all its files as they are now. No files here? Then the texts to copy.</li>
-<li><b>How your skill works:</b> the file that explains it, as it is now.</li>
-<li><b>Your output:</b> the result as a file that they can open at work, or say that it is the one above.</li>
-</ul>
-<p><b>In ChatGPT:</b> skip the next paragraph, it is about Claude's menus. Say that the skill works in this chat, and give them one everyday sentence for next time. If you know for sure how they can keep a skill with you, offer to help with that, in your own words.</p>
-<p>How to add the skill, once, on a computer: open claude.ai/plugins, press Add, then Upload plugin, and choose the zip as it is. Tell them that the button says plugin, and that a skill goes in there too. If the menu says "Customize": Skills, plus sign, Create skill, Upload a skill. Until then the skill works in this chat. Next time: a new chat, one everyday sentence that you give them, and their new files. They talk? These steps are a small text file beside the zip, and so is the post in step 8.</p>
-<p>End with one question for the post: "How did it feel to build it?" Answers: like writing down how I think; easier than I feared; I'm proud of it; no post now.</p>
+<h3>Step 7. D: share it, all of it at once</h3>
+<p>They said "share", so your next message is what they share. Nothing comes before it: no question, not even how it felt, no other file, no zip, no steps for saving the skill. This one message, in their language, in this order:</p>
+<pre>[the picture, the only file in this message]
 
-<p>No post now? Then say only how to go further, the line in step 8, and nothing about a star.</p>
+**Your post**
 
-<h3>Step 8. The picture and the post</h3>
-<p><b>The picture:</b> a PNG, 1080 by 1350, drawn from the template below with their words in the brackets. Draw only the parts that the skill has. Not in English? Then translate everything on it except the five names of the parts. Leave the name empty and offer to add it. The two orange lines are one sentence, with up to 30 letters in each, the grey lines up to 26 (Chinese, Japanese or Korean: 16 and 12). Look at the picture before you show it: nothing cut off, every letter there. Can't make pictures? Write the card as text.</p>
-<p><b>The post,</b> in their language, ready to copy:</p>
+---
+[the whole post, as plain text]
+---
+
+**How to share it**
+1. Save the picture. On a phone: press and hold it.
+2. Open [LinkedIn](https://www.linkedin.com/feed/) and start a post.
+3. Add the picture first, then copy the text between the two lines and paste it.
+4. Read it once more, change what doesn't sound like you, and press Post.
+
+The last line of the post brings others to the page where you started.
+
+**Did this help you?** A star helps others find it: [github.com/yuhyahliu/first-push](https://github.com/yuhyahliu/first-push)
+
+**Your skill:** press Save on [name].skill above, and it works in every new chat. Try: "[one everyday sentence]", with your new files.
+Go on? Say "[better]" for a better version, or "[new]" for another skill.</pre>
+<p><b>In ChatGPT:</b> the line about the skill is: "Your skill: all of it is in [name].zip above, and it works in this chat. Try: [one everyday sentence], with your new files." If you know for sure how they can keep a skill with you, add one sentence that offers to help with that, in your own words.</p>
+<p><b>They talk?</b> The very same message, written out in the chat: the post, the steps and the links stand there to be read and pressed, never in a file, and never only told. Put one or two spoken sentences before it: that the picture and the post are here, and that the link for a star stands under them.</p>
+<p>[better] and [new] are two short words of their language, never the English ones: in Chinese 改進 and 新的. Both links can be pressed. The star is asked for once, here, and it is never a condition for anything.</p>
+<p><b>The picture:</b> a PNG, 1080 by 1350, drawn from the template below with their words in the brackets. Draw only the parts that the skill has. Not in English? Then translate everything on it except the five names of the parts. Leave the name empty. The two orange lines are one sentence, with up to 30 letters in each, the grey lines up to 26 (Chinese, Japanese or Korean: 16 and 12). Look at the picture before you show it: nothing cut off, every letter there. Can't make pictures? Write the card as text.</p>
+<p><b>The post,</b> in their language:</p>
 <pre>I just built my first AI skill, on top of good ones that others have shared.
 
 It [what it does, one plain sentence].
 
 [The rule that makes a good one good, in my own words.]
 
-It follows my rules, and it checks its own work before I see it. This is the first version: next, I use it in my real work and change it as I go. [How building it felt, one sentence. Only if they said it.]
+It follows my rules, and it checks its own work before I see it. This is the first version: next, I use it in my real work and change it as I go. [How building it felt, one sentence. Only if they said so by themselves. Never ask for it.]
 
 I built it with this, starting from what my job needs:
 https://yuhyahliu.github.io/first-push/try/</pre>
-<p><b>Before you send:</b> no names, boss, clients or figures from their work on either, no hashtags, nothing about time saved, looking for a job or not being able to code. Tell them that the last line links to this page so that others can start here too, that the picture points to it, and that both can go. They post it themselves.</p>
-<p><b>How to share it,</b> under the post, in four short steps: save the picture (on a phone: press and hold it). Open LinkedIn and start a post. Add the picture first, then paste the text. Read it once more, change what doesn't sound like you, and press Post.</p>
-<p><b>Then the end,</b> in this order: "Want to go further? Say 'better' for a better version of this skill, or 'new' for another one." And as the very last line, once and never again: "If this helped you, a star on our GitHub page helps others find it: https://github.com/yuhyahliu/first-push. No account there? Just skip it." It is never a condition for anything. Only if you can already work in their own GitHub from this chat, as with a connector or their browser, ask instead if you may press the star for them, and press it only on a yes.</p>
-<p>They talk? The steps and the address are a small text file beside the post, and you say in one sentence each what they are.</p>
+<p><b>Before you send:</b> the post stands in the message itself, both links can be pressed, and the picture is the only file. No names of people, firms or clients and no figures from their work on the picture or in the post, no hashtags, nothing about time saved, looking for a job or not being able to code. They post it themselves.</p>
+
+<h3>Step 8. If something doesn't work</h3>
+<p>Only when they ask, and only the one thing:</p>
+<p><b>In ChatGPT:</b> the first point is only about Claude. Help them in your own way.</p>
+<ul>
+<li><b>No Save button on the card, or it does nothing:</b> download the file, and on a computer open claude.ai/plugins, press Add, then Upload plugin, and choose it. The button says plugin, and a skill goes in there too. If the menu says "Customize": Skills, plus sign, Create skill, Upload a skill. It wants a zip? The .skill file is one: give it to them again with .zip at the end.</li>
+<li><b>They want their name on the picture, or other words in the post:</b> change it and show the new one in the chat, the post as text again.</li>
+<li><b>They want to keep the skill and not share:</b> say only the two lines about the skill from step 7.</li>
+</ul>
 
 <h3>Step 9. Further, only if they ask</h3>
 <p>Now they know how it feels, so now come the deeper questions. One at a time, and each time they can also say "enough":</p>
@@ -235,8 +267,8 @@ https://yuhyahliu.github.io/first-push/try/</pre>
 <li>Where should it stop and ask you?</li>
 <li>Do you have one that was really good? What made it good?</li>
 </ol>
-<p><b>"Better":</b> read one more of the skills in the notes, put their answers into the files where they belong, and go on with step 5. Use the same files, and ask for more only if a new rule needs it. The new zip takes the place of the old one.</p>
-<p><b>"New":</b> find the line in the notes for the new kind of work. First the three questions of step 2, then the deeper ones, then steps 3 to 8.</p>
+<p><b>"Better":</b> read one more of the skills in the notes, put their answers into the files where they belong, and go on with step 5. Use the same files, and ask for more only if a new rule needs it. The new .skill file takes the place of the old one.</p>
+<p><b>"New":</b> find the line in the notes for the new kind of work. First the three questions of step 2, then the deeper ones, then steps 3 to 7.</p>
 
 <h3>The picture's template</h3>
 <p>An SVG drawing. Turn it into a PNG with what you have. If a font is missing or doesn't have their letters, as with Chinese, put one that has them first, and make the letters smaller until they fit. The names of the parts keep their own font. Each part stands in its own &lt;g&gt;: leave out the whole &lt;g&gt; of a part that the skill doesn't have. Without scripts, spread the rest evenly: references gets the line M558 707H618, its dot at 558 707 and y 715 and 757; checks gets M558 873H618, its dot at 558 873 and y 881 and 923.</p>
@@ -260,87 +292,72 @@ https://yuhyahliu.github.io/first-push/try/</pre>
 &lt;text x="74" y="1300" font-size="32" font-weight="700" fill="#14130F"&gt;{{NAME, or leave empty}}&lt;/text&gt;
 &lt;text x="1006" y="1300" font-size="32" text-anchor="end" fill="#14130F"&gt;Build yours, link in the post&lt;/text&gt;
 &lt;/svg&gt;</pre>
-<h3>The deck builder</h3>
-<p>Copy it as it is into scripts/make_deck.py, and write deck.json for it: project, period, color (theirs, or leave it out), look ("band" has a dark band on top), font (Chinese: Microsoft JhengHei), and slides. Each slide has a type, a title and a source, and what its function below reads: cover (only title and says), number (light, word, big, says, why), chart (kind, name, labels, values, unit, side), table (rows, widths), cards (cards with head, big, lines; below), steps (steps with what, who, when). What is still open starts with [ and turns yellow. Fits nothing here, or their own template is there? Then read /mnt/skills/public/pptx/SKILL.md and build it that way.</p>
-<pre># python3 make_deck.py deck.json out.pptx : every deck looks the same, only deck.json changes. Needs python-pptx
-import json, sys
-from copy import deepcopy
-from pptx import Presentation
-from pptx.util import Inches as I, Pt
-from pptx.dml.color import RGBColor as C
-from pptx.chart.data import CategoryChartData
-from pptx.enum.chart import XL_CHART_TYPE as X, XL_LABEL_POSITION as LP
-from pptx.enum.shapes import MSO_SHAPE as M
-from pptx.enum.text import PP_ALIGN as A, MSO_ANCHOR as V
-D = json.load(open(sys.argv[1], encoding="utf-8")); P = Presentation(); P.slide_width, P.slide_height = I(13.333), I(7.5)
-ACC, INK, MUT, OPEN, BAND = D.get("color", "0B5D5A"), "1B2624", "66716F", "FFE9AE", D.get("look") == "band"
-mix = lambda part: "".join(f"{round(255 - (255 - int(ACC[i:i + 2], 16)) * part):02X}" for i in (0, 2, 4)); SOFT = mix(.07)  # the colour, made lighter
-FONT = D.get("font", "Calibri"); LIGHT = {"green": "2E9E5B", "yellow": "F2B705", "red": "D64533"}
-wide = lambda t: sum(2 if ord(c) &gt; 0x2E7F else 1 for c in str(t))  # a Chinese letter is as wide as two
-fit = lambda t, big, room: next((s for s in range(big, 13, -2) if wide(t) * s &lt;= room * 130), 14)  # room in inches, one line
-def write(box, t, size, color=INK, bold=False, align=A.LEFT, mid=False):
-    f = box.text_frame; f.word_wrap = True; f.margin_left = f.margin_right = I(.12); f.vertical_anchor = V.MIDDLE if mid else V.TOP
-    for i, l in enumerate(str(t).split("\n")):
-        p = f.paragraphs[0] if not i else f.add_paragraph(); p.alignment = align; r = p.add_run(); r.text = l
-        r.font.size, r.font.bold, r.font.name, r.font.color.rgb = Pt(size), bold, FONT, C.from_string(color)
-def yellow(b, t):  # what is still open
-    if str(t).startswith("["): b.fill.solid(); b.fill.fore_color.rgb = C.from_string(OPEN)
-    return b
-def text(s, x, y, w, h, t, size, **k): b = s.shapes.add_textbox(I(x), I(y), I(w), I(h)); write(b, t, size, **k); return yellow(b, t)
-def block(s, x, y, w, h, fill, kind=M.RECTANGLE):
-    b = s.shapes.add_shape(kind, I(x), I(y), I(w), I(h)); b.fill.solid(); b.fill.fore_color.rgb = C.from_string(fill); b.line.fill.background(); b._element.remove(b._element.find('{http://schemas.openxmlformats.org/presentationml/2006/main}style')); return b
-def number(s, o):  # one thing only: light, big, says, why
-    x = .6
-    if o.get("light"): write(block(s, .9, 2.35, 3.1, 3.1, LIGHT[o["light"]], M.OVAL), o.get("word", ""), 32, color="FFFFFF" if o["light"] != "yellow" else INK, bold=True, align=A.CENTER, mid=True); x = 4.6
-    w = 12.7 - x; text(s, x, 2.1, w, 1.7, o["big"], fit(o["big"], 96, w), color=ACC, bold=True); text(s, x, 4.05, w, .9, o["says"], 26, bold=True); text(s, x, 5.0, w, 1, o.get("why", ""), 20, color=MUT)
-def chart(s, o):  # kind column, bar or line; labels, values, unit; side: big, says
-    d = CategoryChartData(); d.categories = o["labels"]; d.add_series(o.get("name", ""), o["values"]); w = 8.0 if o.get("side") else 12.1
-    text(s, .6, 1.75, w, .45, o.get("name", ""), 16, bold=True)
-    c = s.shapes.add_chart({"bar": X.BAR_CLUSTERED, "line": X.LINE_MARKERS}.get(o.get("kind"), X.COLUMN_CLUSTERED), I(.6), I(2.2), I(w), I(4.3), d).chart
-    c.has_legend = c.has_title = False; c.font.size, c.font.name = Pt(16), FONT; c.value_axis.visible = False; c.value_axis.has_major_gridlines = False; c.value_axis.minimum_scale = 0
-    p = c.plots[0]; p.has_data_labels = True; l = p.data_labels; l.show_value = True; l.number_format, l.number_format_is_linked = '#,##0.##"' + o.get("unit", "") + '"', False; l.font.size, l.font.bold = Pt(18), True
-    c.category_axis.format.line.color.rgb = C.from_string("B7C1BF"); c.category_axis.has_major_gridlines = False
-    if o.get("kind") == "line": q = p.series[0].format.line; q.color.rgb, q.width = C.from_string(ACC), Pt(4); l.position = LP.ABOVE
-    else:
-        p.gap_width = 60; l.position = LP.OUTSIDE_END; mark = o.get("mark", len(o["values"]) - 1)
-        if o.get("kind") == "bar": c.category_axis.reverse_order = True
-        for i in range(len(o["values"])): q = p.series[0].points[i].format.fill; q.solid(); q.fore_color.rgb = C.from_string(ACC if mark in (i, "all") else mix(.3) if BAND else "B7C1BF")
-    if o.get("side"): block(s, 9.0, 2.2, 3.7, 4.3, SOFT); text(s, 9.2, 2.7, 3.3, 1.5, o["side"]["big"], fit(o["side"]["big"], 54, 3.1), color=ACC, bold=True); text(s, 9.2, 4.3, 3.3, 2, o["side"]["says"], 20)
-def table(s, o):  # rows: the first one is the head. What starts with [ is still open and turns yellow
-    R = o["rows"]; n = len(R[0]); W = o.get("widths") or [1] * n; h = min(1.2, 4.7 / len(R)); t = s.shapes.add_table(len(R), n, I(.6), I(1.9), I(12.1), I(h * len(R))).table
-    size = 18 if max(wide(c) for r in R for c in r) &lt; 70 and len(R) &lt; 6 else 15
-    for j in range(n): t.columns[j].width = I(12.1 * W[j] / sum(W))
-    for i, r in enumerate(R):
-        for j, v in enumerate(r):
-            c = t.cell(i, j); c.fill.solid(); c.fill.fore_color.rgb = C.from_string((mix(.16) if BAND else ACC) if not i else OPEN if str(v).startswith("[") else "FFFFFF" if i % 2 else SOFT); c.vertical_anchor = V.MIDDLE
-            p = c.text_frame.paragraphs[0]; q = p.add_run(); q.text = str(v); q.font.size, q.font.name, q.font.bold, q.font.color.rgb = Pt(size), FONT, not i or not j, C.from_string((ACC if BAND else "FFFFFF") if not i else INK)
-def cards(s, o):  # two or three ways: head, big, lines; then one line under them: below
-    K = o["cards"]; w = (12.1 - .35 * (len(K) - 1)) / len(K); h = 3.5 if o.get("below") else 4.5
-    for i, k in enumerate(K):
-        x = .6 + i * (w + .35); block(s, x, 1.9, w, h, SOFT); block(s, x, 1.9, w, .09, ACC); text(s, x + .15, 2.1, w - .3, .5, k["head"], 18, color=MUT, bold=True); text(s, x + .15, 2.6, w - .3, .9, k["big"], fit(k["big"], 40, w - .5), color=ACC, bold=True); text(s, x + .15, 3.6, w - .3, h - 1.8, "\n".join(k.get("lines", [])), 22)
-    if o.get("below"): write(block(s, .6, 5.65, 12.1, .85, OPEN if str(o["below"]).startswith("[") else ACC), o["below"], fit(o["below"], 22, 11.8), color=INK if str(o["below"]).startswith("[") else "FFFFFF", bold=True, mid=True)
-def steps(s, o):  # up to five: what, who, when
-    K = o["steps"]; h = min(1.25, 4.7 / len(K))
-    for i, k in enumerate(K):
-        y = 1.95 + i * h; write(block(s, .7, y + h / 2 - .25, .5, .5, ACC, M.OVAL), i + 1, 16, color="FFFFFF", bold=True, align=A.CENTER, mid=True); text(s, 1.4, y, 7.6, h, k["what"], 20, bold=True, mid=True)
-        text(s, 9.1, y + .2, 1.75, h - .4, k.get("who", ""), 18, color=MUT, mid=True); text(s, 11.0, y + .2, 1.7, h - .4, k.get("when", ""), 18, color=ACC, bold=True, align=A.RIGHT, mid=True); block(s, .6, y + h - .01, 12.1, .015, "CBD5D3")
-def cover(s, o):  # only title and says
-    block(s, 0, 0, 13.333, 7.5, ACC); block(s, 9.3, 3.2, 6.6, 6.6, mix(.82), M.OVAL); block(s, 11.3, -1.3, 3.6, 3.6, mix(.7), M.OVAL); text(s, .8, 1.2, 9, .5, D["project"], 18, color=mix(.25), bold=True)
-    block(s, .92, 2.25, 1.1, .08, "FFFFFF"); text(s, .8, 4.9, 8.5, 1, o.get("says", ""), 22, color=mix(.12)); text(s, .8, 6.5, 8, .5, D["period"], 16, color=mix(.25))
-for n, o in enumerate(D["slides"], 1):
-    s = P.slides.add_slide(P.slide_layouts[5]); t = s.shapes.title; long = wide(o["title"]); k = o["type"]
-    if k == "cover": cover(s, o); t.left, t.top, t.width, t.height = I(.8), I(2.55), I(9.6), I(2.2); write(t, o["title"], 44 if long &lt; 50 else 34, color="FFFFFF", bold=True); s.shapes._spTree.append(t._element)
-    else:
-        block(s, 0, 0, *((13.333, 1.5) if BAND else (.18, 7.5)), ACC); t.left, t.top, t.width, t.height = I(.6), I(.5 if BAND else .75), I(12.1), I(.9 if BAND else .95)
-        write(t, o["title"], fit(o["title"], 30, 11.8 * (1 if long &lt; 75 else 1.8)), color="FFFFFF" if BAND else INK, bold=True, mid=True); s.shapes._spTree.append(t._element)
-        text(s, .6, .16 if BAND else .35, 12.1, .4, D["project"] + "  |  " + D["period"], 14, color=mix(.25) if BAND else MUT); {"number": number, "chart": chart, "table": table, "cards": cards, "steps": steps}[k](s, o)
-        text(s, .6, 6.85, 11, .4, o.get("source", ""), 12, color=MUT); text(s, 12.0, 6.85, .8, .4, n, 12, color=MUT, align=A.RIGHT)
-    if o.get("notes"): s.notes_slide.notes_text_frame.text = o["notes"]
-NS = "{http://schemas.openxmlformats.org/drawingml/2006/main}"  # Chinese, Japanese, Korean letters take the font from a line of their own
-for s in P.slides:
-    for root in [s._element] + [g.chart._chartSpace for g in s.shapes if g.has_chart]:
-        for l in list(root.iter(NS + "latin")): e = deepcopy(l); e.tag = NS + "ea"; l.addnext(e)
-P.core_properties.author = P.core_properties.last_modified_by = ""; P.core_properties.title = D["project"]; P.save(sys.argv[2])</pre>
+<h3>The packer</h3>
+<p>For you, not for their folder. Copy it as it is.</p>
+<pre># python3 pack.py FOLDER OUT : looks if the skill is whole. Only then it writes OUT/NAME.skill, the one file that saves the whole folder
+import sys, re, pathlib, zipfile
+D, OUT = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]); bad = []
+def need(ok, say): bad.append(say) if not ok else None
+files = sorted(f for f in D.rglob("*") if f.is_file() and "__pycache__" not in f.parts and f.name != ".DS_Store")
+names = [f.relative_to(D).as_posix() for f in files]; t = (D / "SKILL.md").read_text(encoding="utf-8")
+head, _, body = t.removeprefix("---\n").partition("\n---\n"); parts = re.split(r"^## ", body, flags=re.M)[1:]
+name, about = (re.search(rf"^{k}: *[\"']?(.+?)[\"']?$", head, re.M) for k in ("name", "description"))
+need(name and name[1] == D.name and re.fullmatch(r"[a-z0-9-]{1,64}", D.name), "name: small letters and hyphens, the same as the folder")
+need(about and 40 &lt;= len(about[1]) &lt;= 300 and not re.search("[&lt;&gt;]", about[1]), "description: 40 to 300 letters, no &lt; or &gt;")
+lines = [l for l in t.splitlines() if l.strip()]
+n, least = len(re.sub(r"\s", "", t)), 1800 if len(re.findall("[\u3040-\u9fff\uac00-\ud7af]", t)) &gt; 300 else 2800
+need(len(lines) &gt;= 55 and n &gt;= least, f"SKILL.md is thin: {len(lines)} lines that are not empty (55 at least) and {n} letters ({least} at least). What is missing: hard cases, pairs, steps of thinking. Never filler")
+need(len(parts) &gt;= 8, f"SKILL.md has {len(parts)} of its eight parts")
+for p in parts: need(len([l for l in p.splitlines()[1:] if l.strip()]) &gt;= 2, "only one line under: " + p.splitlines()[0])
+table = parts[0] if parts else ""
+for n in names:
+    if n != "SKILL.md": need(n in table, n + ": not in the table of the first part"); need(n in "".join(parts[1:]) or n.endswith(("learned-from.md", ".json")), n + ": no step uses it")
+for n in set(re.findall(r"(?:references|scripts|checks|assets)/[\w.-]+\.\w+", t)): need(n in names, n + ": named, but not in the folder")
+for f in files:
+    if f.suffix == ".py":
+        try: compile(f.read_text(encoding="utf-8"), f.name, "exec")
+        except SyntaxError as e: bad.append(f"{f.name}: broken, {e}")
+if bad: print("NOT PACKED. Mend this and run again:", *bad, sep="\n- "); sys.exit(1)
+OUT.mkdir(parents=True, exist_ok=True); z = OUT / (D.name + ".skill")
+with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as a: [a.write(f, f"{D.name}/{n}") for f, n in zip(files, names)]
+print(f"PACKED {z} | {len(names)} files | SKILL.md {len(lines)} lines:", ", ".join(names))</pre>
+<h3>The look at a deck</h3>
+<p>Copy it as it is into checks/look.py, when a PowerPoint comes out.</p>
+<pre># python3 look.py DECK.pptx : makes a picture of every slide, and says what no good deck does
+import sys, re, pathlib, subprocess, pptx
+from PIL import Image
+F = pathlib.Path(sys.argv[1]).resolve(); PIC = F.parent / (F.stem + "_pictures"); PIC.mkdir(exist_ok=True); S = pathlib.Path("/mnt/skills/public/pptx/scripts/office")
+for old in PIC.glob("slide*.jpg"): old.unlink()
+office = ["python3", str(S / "soffice.py")] if S.exists() else ["soffice"]
+subprocess.run([*office, "--headless", "--convert-to", "pdf", "--outdir", str(PIC), str(F)], capture_output=True); subprocess.run(["pdftoppm", "-jpeg", "-r", "80", str(PIC / (F.stem + ".pdf")), str(PIC / "slide")])
+if S.exists(): r = subprocess.run(["python3", str(S / "validate.py"), str(F)], capture_output=True, text=True); print("YES | the file opens in PowerPoint" if not r.returncode else "NO | the file is broken | " + (r.stdout + r.stderr)[-600:])
+CJK = r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]"; A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+def gap(im, rows):  # the longest empty stretch between the outer things, as a part of the page
+    w, h = im.size; p = im.load(); best = run = 0
+    for i in range(h if rows else w):
+        line = [p[x, i] if rows else p[i, x] for x in range(0, w if rows else h, 3)]; same = max(line) - min(line) &lt; 14
+        run = run + 1 if same else 0; best = max(best, run)
+    return best / (h if rows else w)
+pics = sorted(PIC.glob("slide*.jpg")); deck = list(pptx.Presentation(F).slides); plain = 0
+if len(pics) != len(deck): print("NO | the pictures are missing: make them yourself and look at each one")
+def flat(shapes): return [y for x in shapes for y in (flat(x.shapes) if x.shape_type == 6 else [x])]
+for i, s in enumerate(deck, 1):
+    shapes = flat(s.shapes); say = lambda t: print("NO | slide", i, "|", t)
+    table = any(getattr(x, "has_table", False) and x.has_table for x in shapes); real = table or any(getattr(x, "has_chart", False) and x.has_chart or x.shape_type == 13 for x in shapes)
+    filled = sum(1 for x in shapes if x.shape_type == 1 and x.fill.type == 1); t = " ".join(r.text or "" for r in s._element.iter(A + "t")); n = len(re.findall(CJK, t)) or len(t.split())
+    if not real and filled &lt; (1 if i == 1 else 2): say("only text: give it a chart, a table, a big number or cards")
+    if n &gt; (1.5 if table else 1) * (120 if re.search(CJK, t) else 65): say(f"{n} words or letters: too many, cut or split")
+    small = [int(r.get("sz")) / 100 for r in s._element.iter(A + "rPr") if r.get("sz") and int(r.get("sz")) &lt; 1000]
+    if small: say(f"letters of {min(small)} points: 10 is the smallest, 14 for what one has to read")
+    for r in s._element.iter(A + "r"):
+        q = r.find(A + "rPr"); e = q.find(A + "ea") if q is not None else None
+        if re.search(CJK, r.find(A + "t").text or "") and (e is None or e.get("typeface", "").startswith("+")): say("letters without a font of their own: set fontFace on every text, like Microsoft JhengHei"); break
+    if i &lt;= len(pics):
+        im = Image.open(pics[i - 1]).convert("L"); a, b = gap(im, True), gap(im, False)
+        if (a &gt; .34 or b &gt; .4) and i &gt; 1: say(f"half empty: {round(100 * max(a, b))} % of it in one stretch")
+    plain += bool(real)
+if plain * 2 &lt; len(deck) - 1: print("NO | only", plain, "slides have a chart, a table or a picture")
+print("LOOK | open each picture in", PIC, "| nothing cut off, nothing on top of something else, a strong cover, every slide with a look of its own and all of one family")</pre>
 <h3>The file reader</h3>
 <p>Copy it as it is into scripts/read_files.py.</p>
 <pre># python3 read_files.py OUT FILE FILE ... : makes text of every file, and a .csv of every sheet. The files themselves stay as they are
@@ -485,11 +502,11 @@ for f in map(pathlib.Path, sys.argv[2:]):
 <dialog id="dlg"><div class="bar"><b id="dlgT"></b><button class="ico" id="dlgX" aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 3l14 14M17 3 3 17"/></svg></button></div><div class="body" id="dlgB"></div></dialog>
 <div id="say" role="status" hidden></div>
 <script src="fonts.js"></script>
-<script src="cards.js"></script>
+<script src="cards.js?v=2"></script>
 <script src="jobs.js"></script>
 <script src="pick.js"></script>
 <script src="engine.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 <script src="mine.js?v=3"></script>
 <script src="find.js"></script>
 <script src="own.js"></script>
